@@ -1,7 +1,15 @@
 (() => {
   const SUBJ = 'Tin học 12';
   const Q = window.Q || (window.Q = []);
-  const push = item => Q.push({ ...item, sub: SUBJ });
+
+  // Các mục lớn mở/thu gọn trong trang chọn bài của Tin học 12
+  const G1 = 'Chủ đề 1 · Máy tính và xã hội tri thức';
+  const G2 = 'Chủ đề 2 · Mạng máy tính và Internet';
+  const G3 = 'Chủ đề 3 · Đạo Đức, Pháp luật và văn hoá trong môi trường số ';
+  const G4 = 'Chủ đề 4 · Giải quyết vấn đề với sự trợ giúp của máy tính ';
+  
+  let curG = G1;
+  const push = item => Q.push({ ...item, sub: SUBJ, g: curG });
 
   const m = (s, q, o, a, e, img = '') => push({ t: 'm', s, q, o, a, e, img });
   const t = (s, q, st, e, img = '') => push({ t: 't', s, q, st, e, img });
@@ -18,6 +26,8 @@
   const B9 = 'Tạo biểu mẫu (HTML)';
   const B10 = 'Bài 13 · Khái niệm, vai trò của CSS';
 
+   // --- Nhóm 1: ---
+  curG = G1;
   // --- BÀI 1 ---
   m(B1, 'Công nghệ nhận dạng khuôn mặt trên điện thoại thuộc lĩnh vực nào của AI?', ['Xử lý ngôn ngữ tự nhiên', 'Thị giác máy tính (Computer Vision)', 'Học sâu (Deep Learning)', 'Xử lý dữ liệu số'], 1, 'Phân tích và nhận diện hình ảnh/khuôn mặt là đặc trưng của Thị giác máy tính.');
   m(B1, 'Chatbot hỗ trợ khách hàng trên website là ứng dụng của lĩnh vực nào trong AI?', ['Thị giác máy tính', 'Học máy', 'Xử lý ngôn ngữ tự nhiên (NLP)', 'Mạng nơ-ron nhân tạo'], 2, 'Chatbot hiểu và phản hồi ngôn ngữ con người nhờ Xử lý ngôn ngữ tự nhiên (NLP).');
@@ -179,6 +189,8 @@
     ['Một AI có khả năng suy nghĩ độc lập và hiểu cảm xúc con người sẽ được xem là AI mạnh.', 1]
   ], 'Siri và nhận diện khuôn mặt chỉ phục vụ tác vụ chuyên biệt nên thuộc AI yếu/hẹp.');
 
+   // --- Nhóm 2: ---
+  curG = G2;
   // --- BÀI 3 ---
   m(B3, 'Mạng xã hội được dùng phổ biến ở Việt Nam hiện nay là', ['Whatsapp.', 'Viber.', 'Facebook.', 'Telegram.'], 2, 'Facebook là một trong các nền tảng mạng xã hội phổ biến rộng rãi tại Việt Nam.');
   m(B3, 'Khái niệm nào dùng để chỉ việc nhận diện thông tin không chính xác hoặc giả mạo trên mạng?', ['Phân tích dữ liệu', 'Cập nhật dữ liệu', 'Xác thực thông tin', 'Tạo nội dung'], 2, 'Đối chiếu nguồn uy tín để kiểm chứng tính đúng sai là xác thực thông tin.');
@@ -411,6 +423,8 @@
     ['Đoạn văn bản tạo phần tử p được hiển thị trên một đoạn mới khi mở bằng trình duyệt web.', 1]
   ], 'Mặc định <mark> làm nổi bật nền vàng (không phải xanh), và các tiêu đề h1..h6 mặc định in đậm.');
 
+   // --- Nhóm 3: ---
+  curG = G3;
   // --- BÀI 6 ---
   m(B6, 'Trong HTML danh sách cơ bản gồm mấy loại:', ['1', '2', '3', '4'], 2, 'HTML có 3 loại danh sách cơ bản: danh sách không có thứ tự (<ul>), có thứ tự (<ol>) và mô tả (<dl>).');
   m(B6, 'Thẻ nào dưới đây trong HTML dùng để tạo danh sách không có thứ tự?', ['<ul></ul>.', '<il></il>.', '<ol></ol>.', '<al></al>.'], 0, '<ul> (unordered list) tạo danh sách không có thứ tự.');
@@ -430,7 +444,7 @@
   m(B6, 'HTML cho phép sử dụng các thuộc tính đặc biệt để điều chỉnh kiểu hiển thị của danh sách và bảng. Hãy xác định phát biểu đúng trong các phát biểu sau:', ['Thuộc tính start có thể được áp dụng cho danh sách không có thứ tự.', 'Ta có thể dùng thuộc tính type để thay đổi kiểu đánh số của danh sách có thứ tự thành chữ cái hoặc số La Mã.', 'Các giá trị của list-style-type chỉ bao gồm disc, circle và square.', 'Thuộc tính border không thể tùy chỉnh màu sắc của viền bảng.'], 1, 'Thuộc tính type của <ol> hỗ trợ "1", "A", "a", "I", "i".');
   m(B6, 'Phát biểu nào sau đây đúng?', ['Để thêm tiêu đề cho bảng, ta sử dụng thẻ <caption>, ngay trước thẻ <table>.', 'Các dạng danh sách trong HTML cơ bản gồm danh sách có thứ tự, danh sách không có thứ tự và danh sách mô tả.', 'Để chọn kí tự đầu dòng, ta thiết lập giá trị của đặc tính list-style-type trong thuộc tính style bằng một trong 2 giá trị disc và none.', 'Sử dụng thuộc tính con length và height của thuộc tính style để điều chỉnh kích thước của bảng.'], 1, 'Ba dạng danh sách cơ bản trong HTML là có thứ tự, không có thứ tự và mô tả.');
   m(B6, 'Khi tạo danh sách có thứ tự, thuộc tính type được dùng để làm gì?', ['Xác định giá trị bắt đầu đánh số, nhận giá trị là các số nguyên.', 'Xác định kiểu danh sách.', 'Xác định kiểu kí tự đầu dòng.', 'Xác định kiểu đánh số, các kiểu đánh số là "1", "A", "a", "I" và "i".'], 3, 'type xác định kiểu đánh số ("1", "A", "a", "I", "i"), còn start xác định số bắt đầu.');
-  m(B6, 'Cho đoạn mã HTML: <hl>Giải phương trình bậc 2 sau đây: </hl> <p>3x<Sup>2</Sup> + 2x + 1 = 0 </p>. Phương án nào nêu đúng kết quả khi chạy chương trình?', ['Giải phương trình bậc 2 sau đây: 3x2 + 2x + 1 = 0', 'Giải phương trình bậc 2 sau đây: 3x2 + 2x + 1 = 0', 'Giải phương trình bậc 2 sau đây: 3x2 + 2x + 1 =0', 'Giải phương trình bậc 2 sau đây: 3X2 + 2X + 1 = 0'], 2, 'Theo đáp án đề cương, phương án C là đáp án được chọn.');
+  m(B6, 'Cho đoạn mã HTML: <h1>Giải phương trình bậc 2 sau đây: </h1> <p>3x<Sup>2</Sup> + 2x + 1 = 0 </p>. Phương án nào nêu đúng kết quả khi chạy chương trình?', ['Giải phương trình bậc 2 sau đây: 3x2 + 2x + 1 = 0', 'Giải phương trình bậc 2 sau đây: 3x2 + 2x + 1 = 0', 'Giải phương trình bậc 2 sau đây: 3x2 + 2x + 1 =0', 'Giải phương trình bậc 2 sau đây: 3X2 + 2X + 1 = 0'], 2, 'Theo đáp án đề cương, phương án C là đáp án được chọn.');
   m(B6, 'Thẻ HTML nào sau đây được sử dụng để tạo các ô trong bảng?', ['<tc>', '<tr>', '<tcell>', '<td>'], 3, '<td> tạo ô dữ liệu của bảng (<tr> tạo hàng, <th> tạo ô tiêu đề).');
 
   t(B6, 'Giải thích cho bạn Linh về thuộc tính style trong HTML:', [
@@ -494,6 +508,8 @@
     ['Dùng thẻ <b> với color:#999999 hiển thị đúng dòng cuối cùng.', 0]
   ], '<hr> tạo đường kẻ ngang ngăn cách, không phải gạch chân chữ.');
 
+  // --- Nhóm 4: ---
+  curG = G4;
   // --- BÀI 7 ---
   m(B7, 'Siêu văn bản là?', ['là văn bản chứa các siêu liên kết (hyperlink) tới các siêu văn bản khác.', 'là văn bản có thể chứa nhiều dạng dữ liệu như hình ảnh, âm thanh.', 'là văn bản có thể chứa dữ liệu như hình ảnh, âm thanh…và các siêu liên kết.', 'là văn bản chỉ chứa liên kết tới các trang web khác'], 2, 'Siêu văn bản (hypertext) tích hợp đa phương tiện (hình ảnh, âm thanh...) cùng các liên kết.');
   m(B7, 'Thẻ nào trong HTML được dùng để tạo liên kết?', ['. <b>.', '<i>.', '<a>.', '<l>.'], 2, 'Thẻ <a> (anchor) tạo liên kết trong HTML.');
