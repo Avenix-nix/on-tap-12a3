@@ -1,32 +1,24 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <!-- 1. CẤU HÌNH TRANG & HIỂN THỊ MOBILE -->
+  <!-- 1. CẤU HÌNH TRANG & HIỂN THỊ TRÊN ĐIỆN THOẠI -->
   <meta charset="utf-8">
   <title>Ôn tập trắc nghiệm</title>
-  <!-- Hỗ trợ responsive và vùng an toàn (tai thỏ/thanh điều hướng) trên điện thoại -->
+  <!-- Hỗ trợ responsive và vùng an toàn (tai thỏ, thanh điều hướng) trên mobile -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- 2. CSS: GIAO DIỆN, MÀU SẮC SÁNG/TỐI & TRẠNG THÁI ĐÚNG/SAI -->
+  <!-- 2. CSS: GIAO DIỆN SÁNG/TỐI, MỤC LỚN/MỤC CON & TRẠNG THÁI LÀM BÀI -->
   <style>
-    /* Biến màu mặc định (Giao diện sáng) + đệm vùng an toàn trên thiết bị di động */
+    /* Biến màu giao diện sáng mặc định + đệm vùng an toàn màn hình */
     :root {
-      --bg: #fafaf7;   /* Màu nền chính */
-      --fg: #1d1d1b;   /* Màu chữ chính */
-      --mut: #6b6b66;  /* Màu chữ phụ/mờ */
-      --card: #fff;    /* Màu nền thẻ/nút */
-      --bd: #d8d8d0;   /* Màu viền */
-      --ac: #1d6b4f;   /* Màu nhấn chính (xanh rêu) */
-      --okc: #1b7f3b;  /* Viền đáp án đúng */
-      --noc: #b3261e;  /* Viền đáp án sai */
-      --okb: #e3f4e8;  /* Nền đáp án đúng */
-      --nob: #fbe6e4;  /* Nền đáp án sai */
+      --bg: #fafaf7; --fg: #1d1d1b; --mut: #6b6b66;
+      --card: #fff; --bd: #d8d8d0; --ac: #1d6b4f;
+      --okc: #1b7f3b; --noc: #b3261e; --okb: #e3f4e8; --nob: #fbe6e4;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-
-    /* Tự động chuyển sang Dark Mode theo cài đặt hệ thống (trừ khi ép light) */
+    /* Tự động bật giao diện tối theo hệ thống nếu không ép sáng */
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --bg: #161614; --fg: #eeeee8; --mut: #a0a09a;
@@ -34,78 +26,78 @@
         --okc: #6fd48c; --noc: #ff8a80; --okb: #16301f; --nob: #3a1c1a;
       }
     }
-
-    /* Ép giao diện tối nếu thẻ <html> có thuộc tính data-theme="dark" */
+    /* Ép giao diện tối khi gắn data-theme="dark" */
     :root[data-theme="dark"] {
       --bg: #161614; --fg: #eeeee8; --mut: #a0a09a;
       --card: #22221f; --bd: #3a3a35; --ac: #5cc79a;
       --okc: #6fd48c; --noc: #ff8a80; --okb: #16301f; --nob: #3a1c1a;
     }
 
-    /* Căn chỉnh khung tổng thể */
+    /* Bố cục khung trang và chữ cơ bản */
     html { scroll-padding-top: env(safe-area-inset-top, 0px); }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     #app { max-width: 680px; margin: 0 auto; padding: 16px; }
     h1 { font-size: 22px; margin: 8px 0; }
     h2 { font-size: 17px; }
     .mut { color: var(--mut); font-size: 14px; }
-    /* Giữ nguyên xuống dòng (\n) trong nội dung câu hỏi */
+    /* Giữ xuống dòng (\n) trong nội dung câu hỏi */
     .q { font-size: 17px; font-weight: 600; margin: 10px 0 14px; white-space: pre-line; }
 
-    /* Định dạng ảnh minh họa đi kèm câu hỏi */
+    /* Ảnh minh họa đi kèm câu hỏi: giới hạn chiều cao và giữ tỉ lệ */
     .q-img {
-      display: block;
-      max-width: 100%;
-      max-height: 260px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 12px;
-      margin: 8px 0 14px;
-      border: 1px solid var(--bd);
-      background: var(--card);
+      display: block; max-width: 100%; max-height: 260px;
+      width: auto; height: auto; object-fit: contain;
+      border-radius: 12px; margin: 8px 0 14px;
+      border: 1px solid var(--bd); background: var(--card);
     }
 
-    /* Định dạng nút bấm và ô nhập liệu */
+    /* Nút bấm và ô nhập liệu */
     button, input { font: inherit; color: inherit; }
     button { display: block; width: 100%; text-align: left; background: var(--card); border: 1.5px solid var(--bd); border-radius: 12px; padding: 12px 14px; margin: 8px 0; cursor: pointer; }
     button.pri { background: var(--ac); border-color: var(--ac); color: var(--bg); text-align: center; font-weight: 600; }
     button:disabled { opacity: .45; }
 
-    /* Trạng thái lựa chọn: đang chọn (.sel), đúng (.ok), sai (.no) */
+    /* Màu trạng thái lựa chọn (.sel), đúng (.ok) và sai (.no) */
     .sel { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
     button.ok, .fb.ok { background: var(--okb); border-color: var(--okc); }
     button.no, .fb.no { background: var(--nob); border-color: var(--noc); }
 
-    /* Bố cục cho danh sách bài học, câu Đúng/Sai, ô nhập số và khung giải thích */
-    .row { display: block; padding: 10px 4px; }
+    /* Khung mục lớn mở/thu gọn và danh sách mục con bên trong */
+    details.grp { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+    details.grp summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+    details.grp summary::-webkit-details-marker { display: none; }
+    .grp-body { margin-top: 8px; padding-left: 14px; border-left: 2px solid var(--bd); }
+    .row { display: block; padding: 8px 2px; cursor: pointer; }
+
+    /* Khung câu Đúng/Sai nhiều ý, ô nhập số, lời giải thích và thông báo điểm */
     .st { border: 1px solid var(--bd); border-radius: 12px; padding: 10px; margin: 8px 0; background: var(--card); }
     .tf { display: flex; gap: 8px; }
     .tf button { margin: 6px 0 0; text-align: center; }
     input#num { width: 100%; box-sizing: border-box; padding: 12px; border: 1.5px solid var(--bd); border-radius: 12px; background: var(--card); }
     .fb { border: 1.5px solid; border-radius: 12px; padding: 10px 12px; margin: 12px 0; }
+    .roast { font-weight: 700; font-size: 16px; border: 1.5px solid var(--ac); background: var(--card); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
     details { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
   </style>
 </head>
 <body>
-  <!-- Vùng chứa duy nhất để JavaScript vẽ toàn bộ giao diện -->
+  <!-- Vùng chứa duy nhất để JS vẽ các màn hình -->
   <div id="app"></div>
 
-  <!-- Nạp từng file dữ liệu môn học riêng biệt (khi thêm môn mới, thêm 1 thẻ script tương tự) -->
+  <!-- 3. NẠP DỮ LIỆU TỪ CÁC FILE MÔN HỌC RIÊNG BIỆT -->
   <script src="sinh-12.js"></script>
- <script src="Tin-12.js"></script>
-  <script src="su-12.js"></script>
-  
-  <script>
-    const Q = window.Q || []; // Mảng câu hỏi đã được các file môn nạp vào
-    let curSub = '';          // Tên môn đang được chọn
+  <script src="english-12.js"></script>
 
-    // =========================================================================
-    // 4. HÀM TIỆN ÍCH & BỘ NHỚ LƯU CÂU SAI (LOCALSTORAGE)
-    // =========================================================================
+  <script>
+    // Mảng câu hỏi tổng hợp từ các file môn và tên môn đang chọn
+    const Q = window.Q || [];
+    let curSub = '';
+
+    // 4. HÀM TIỆN ÍCH, XÁO TRỘN & LƯU LỊCH SỬ CÂU SAI
     const $ = s => document.querySelector(s), app = $('#app');
+    // Chống vỡ thẻ/HTML khi đề bài có ký tự &, <, >
     const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
+    // Trộn ngẫu nhiên bản sao mảng (Fisher–Yates) mà không đổi mảng gốc
     const sh = a => {
       a = [...a];
       for (let i = a.length - 1; i > 0; i--) {
@@ -115,23 +107,34 @@
       return a;
     };
 
+    // Lưu/đọc chỉ số các câu từng làm sai trong localStorage
     let W = new Set();
     try { W = new Set(JSON.parse(localStorage.getItem('sh12w') || '[]')); } catch (e) {}
     const save = () => { try { localStorage.setItem('sh12w', JSON.stringify([...W])); } catch (e) {} };
 
-    let S;
+    let S; // Trạng thái phiên làm bài hiện tại
 
+    // Định dạng đáp án đúng để hiển thị ở mục xem lại câu sai cuối bài
     const ansT = q => q.t == 'm'
       ? q.o[q.a]
       : q.t == 't'
         ? q.st.map((x, k) => 'abcd'[k] + ') ' + (x[1] ? 'Đúng' : 'Sai')).join('; ')
         : q.a;
 
-    // =========================================================================
-    // 5. CÁC MÀN HÌNH & LUỒNG XỬ LÝ LÀM BÀI
-    // =========================================================================
+    // Tính điểm hệ 10 làm tròn 1 chữ số thập phân và chọn thông báo theo mức điểm
+    function scoreMsg(ok, total) {
+      const diem = Math.round((ok / total) * 100) / 10;
+      let msg = '';
+      if (diem < 5) msg = 'Ồ CHÀO CON GÀ ' + diem + ' HAHA';
+      else if (diem < 8) msg = 'À CON GÀ NÀY MAY MẮN ĐẤY ĐƯỢC TẬN ' + diem + ' CƠ À';
+      else if (diem < 9) msg = 'SẮP HẾT GÀ RỒI À';
+      else msg = 'À CŨNG ĐƯỢC ĐẤY HẾT GÀ RỒI THÀNH NOOB RỒI! HAHA';
+      return { diem, msg };
+    }
 
-    // Màn hình 0: Chọn môn trước khi vào chọn chuyên đề
+    // 5. CÁC MÀN HÌNH ĐIỀU HƯỚNG & LÀM BÀI
+
+    // Màn hình 0: Chọn môn học (tự bỏ qua nếu chỉ có đúng 1 môn)
     function subjects() {
       const subs = [...new Set(Q.map(q => q.sub).filter(Boolean))];
       if (subs.length === 1) {
@@ -153,33 +156,75 @@
       });
     }
 
-    // Màn hình 1: Chọn chuyên đề thuộc môn đã chọn & ôn tập câu sai
+    // Màn hình 1: Nhóm mục lớn mở ra mục con theo môn đã chọn
     function home() {
       const pool = Q.map((q, i) => ({ q, i })).filter(x => !curSub || x.q.sub === curSub);
-      const secs = [...new Set(pool.map(x => x.q.s))];
       const bad = [...W].filter(i => Q[i] && (!curSub || Q[i].sub === curSub));
+
+      // Gom các mục con (q.s) vào từng mục lớn (q.g)
+      const groups = new Map();
+      pool.forEach(({ q }) => {
+        const g = q.g || 'Nội dung ôn tập';
+        if (!groups.has(g)) groups.set(g, new Map());
+        const subMap = groups.get(g);
+        subMap.set(q.s, (subMap.get(q.s) || 0) + 1);
+      });
+
+      let gIdx = 0;
+      const groupsHtml = [...groups.entries()].map(([gName, subMap]) => {
+        const gi = gIdx++;
+        const totalInGrp = [...subMap.values()].reduce((a, b) => a + b, 0);
+        const subHtml = [...subMap.entries()].map(([sName, cnt]) =>
+          '<label class="row">' +
+            '<input type="checkbox" class="sec" data-g="' + gi + '" value="' + esc(sName) + '" checked> ' +
+            esc(sName) + ' <span class="mut">(' + cnt + ' câu)</span>' +
+          '</label>'
+        ).join('');
+
+        return (
+          '<details class="grp" open>' +
+            '<summary>' +
+              '<input type="checkbox" class="grp-chk" data-g="' + gi + '" checked onclick="event.stopPropagation()"> ' +
+              '<span>▸ ' + esc(gName) + ' <span class="mut">(' + totalInGrp + ' câu)</span></span>' +
+            '</summary>' +
+            '<div class="grp-body">' + subHtml + '</div>' +
+          '</details>'
+        );
+      }).join('');
 
       app.innerHTML =
         '<h1>' + esc(curSub || 'Ôn tập') + '</h1>' +
-        '<p class="mut">' + pool.length + ' câu · xáo trộn mỗi lần làm · có giải thích</p>' +
-        secs.map(s => {
-          const cnt = pool.filter(x => x.q.s == s).length;
-          return '<label class="row"><input type="checkbox" class="sec" value="' + esc(s) + '" checked> ' + esc(s) + ' <span class="mut">(' + cnt + ' câu)</span></label>';
-        }).join('') +
+        '<p class="mut">' + pool.length + ' câu · bấm vào từng mục lớn để mở/thu gọn mục con</p>' +
+        groupsHtml +
         '<button class="pri" id="go">Bắt đầu</button>' +
         (bad.length ? '<button id="rw">Làm lại ' + bad.length + ' câu từng làm sai</button>' : '') +
         '<button id="backSub">Đổi môn</button>';
 
+      // Đồng bộ trạng thái tick giữa checkbox mục lớn và các mục con
+      document.querySelectorAll('.grp-chk').forEach(gc => {
+        gc.onchange = () => {
+          document.querySelectorAll('.sec[data-g="' + gc.dataset.g + '"]').forEach(sc => sc.checked = gc.checked);
+        };
+      });
+      document.querySelectorAll('.sec').forEach(sc => {
+        sc.onchange = () => {
+          const peers = [...document.querySelectorAll('.sec[data-g="' + sc.dataset.g + '"]')];
+          const gc = $('.grp-chk[data-g="' + sc.dataset.g + '"]');
+          gc.checked = peers.every(x => x.checked);
+          gc.indeterminate = !gc.checked && peers.some(x => x.checked);
+        };
+      });
+
       $('#go').onclick = () => {
-        const c = [...document.querySelectorAll('.sec:checked')].map(x => x.value);
-        const ids = pool.filter(x => c.includes(x.q.s)).map(x => x.i);
+        const c = new Set([...document.querySelectorAll('.sec:checked')].map(x => x.value));
+        const ids = pool.filter(x => c.has(x.q.s)).map(x => x.i);
         if (ids.length) start(ids);
       };
       if (bad.length) $('#rw').onclick = () => start(bad);
       $('#backSub').onclick = subjects;
     }
 
-    // Khởi tạo phiên làm bài mới: xáo trộn thứ tự câu hỏi và thứ tự đáp án từng câu
+    // Khởi tạo lượt làm bài và trộn thứ tự câu + thứ tự phương án
     function start(ids, base) {
       S = { ids: sh(ids), i: 0, r: [], base: base || ids };
       S.p = S.ids.map(id => {
@@ -189,13 +234,13 @@
       show();
     }
 
-    // Kiểm tra người dùng đã chọn/nhập đủ đáp án chưa để mở khóa nút "Kiểm tra"
+    // Mở nút "Kiểm tra" khi đã chọn/nhập đủ đáp án cho câu hiện tại
     function ready(q) {
       const ok = q.t == 'm' ? S.a !== null : q.t == 't' ? Object.keys(S.a).length == 4 : S.a.trim() !== '';
       $('#chk').disabled = !ok;
     }
 
-    // Màn hình 2: Hiển thị câu hỏi hiện tại và gắn sự kiện tương tác
+    // Màn hình 2: Hiển thị từng câu hỏi và nhận thao tác trả lời
     function show() {
       const q = Q[S.ids[S.i]], p = S.p[S.i];
       S.a = q.t == 'm' ? null : q.t == 't' ? {} : '';
@@ -218,7 +263,7 @@
       window.scrollTo(0, 0);
     }
 
-    // Chấm điểm câu hiện tại, tô màu đúng/sai, lưu lịch sử sai và hiện lời giải thích
+    // Chấm đáp án, cập nhật lịch sử câu sai và hiện lời giải thích
     function check(q) {
       S.c = true;
       let ok;
@@ -255,16 +300,22 @@
       $('#chk').textContent = S.i + 1 < S.ids.length ? 'Câu tiếp' : 'Xem kết quả';
     }
 
+    // Chuyển câu tiếp theo hoặc sang màn hình tổng kết
     function next() {
       S.i++;
       S.i < S.ids.length ? show() : result();
     }
 
+    // Màn hình 3: Hiển thị điểm hệ 10, câu thông báo mức điểm, câu sai & nút làm lại
     function result() {
-      const ok = S.r.filter(x => x.ok).length, bad = S.r.filter(x => !x.ok).map(x => x.id);
+      const ok = S.r.filter(x => x.ok).length;
+      const bad = S.r.filter(x => !x.ok).map(x => x.id);
+      const { diem, msg } = scoreMsg(ok, S.r.length);
+
       app.innerHTML =
-        '<h1>Kết quả: ' + ok + '/' + S.r.length + '</h1>' +
-        '<p class="mut">' + Math.round(ok * 100 / S.r.length) + '% câu đúng</p>' +
+        '<h1>Điểm: ' + diem + '/10</h1>' +
+        '<p class="mut">Đúng ' + ok + '/' + S.r.length + ' câu (' + Math.round(ok * 100 / S.r.length) + '%)</p>' +
+        '<div class="roast">' + esc(msg) + '</div>' +
         (bad.length
           ? '<h2>Các câu sai</h2>' + bad.map(id => {
               const q = Q[id];
@@ -279,7 +330,7 @@
       $('#hm').onclick = home;
     }
 
-    // Khởi chạy màn hình chọn môn khi tải xong trang
+    // Khởi chạy ứng dụng từ bước chọn môn
     subjects();
   </script>
 </body>
