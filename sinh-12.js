@@ -1,14 +1,22 @@
 (() => {
-  const SUBJ = 'Sinh học 12';
+ const SUBJ = 'Sinh học 12';
   const Q = window.Q || (window.Q = []);
-  const push = item => Q.push({ ...item, sub: SUBJ });
+
+  // Nhóm lớn (mục cha có thể mở/thu gọn trong trang chọn bài)
+  const G1 = 'Chương 2 · Quy luật Mendel & mở rộng (Bài 8 – 9)';
+  const G2 = 'Chương 2 · Di truyền giới tính & liên kết gene (Bài 10 – 11)';
+
+  let curG = G1; // Nhóm lớn đang áp dụng cho các câu bên dưới
+  const push = item => Q.push({ ...item, sub: SUBJ, g: curG });
 
   // m, t, n nhận thêm tham số img tùy chọn ở cuối và tự gắn môn SUBJ của file này
   const m = (s, q, o, a, e, img = '') => push({ t: 'm', s, q, o, a, e, img });
   const t = (s, q, st, e, img = '') => push({ t: 't', s, q, st, e, img });
   const n = (s, q, a, e, img = '') => push({ t: 'n', s, q, a: String(a), e, img });
 
+  // --- Nhóm 1: Bài 8 -9  ---
   // --- DỮ LIỆU BÀI 8: QUY LUẬT PHÂN LI ---
+    curG = G1;
     const B1 = 'Bài 8 · Quy luật phân li';
     m(B1,'Nhà khoa học nào được công nhận là “cha đẻ của di truyền học hiện đại”?',['G. J. Mendel','J. Monod','F. Jacob','Correns'],0,'Mendel là cha đẻ của di truyền học hiện đại.');
     m(B1,'Cơ thể có kiểu gene Aa giảm phân cho bao nhiêu loại giao tử?',['2','1','3','4'],0,'Kiểu gene Aa cho 2 loại giao tử là A và a.');
@@ -90,7 +98,9 @@
     m(B4,'Trong cơ thể, các gene tương tác với nhau. Bản chất sự tương tác gene là tương tác giữa các …(1)… của gene để hình thành tính trạng xác định. Từ/cụm từ còn trống là',['nguyên liệu.','phân tử.','sản phẩm.','thành phần.'],2,'Bản chất của tương tác gene là tương tác giữa các sản phẩm của gene.');
     m(B4,'(Có hình sơ đồ: allele A → enzyme A: chất I → chất II; allele B → enzyme B: chất II → chất III; aa hoặc bb không tạo enzyme; chất I, II: ốc vỏ trắng; chất III: ốc vỏ nâu.) Khi nghiên cứu sự di truyền màu sắc vỏ ốc (Physa heterostroha), xét 2 cặp gene phân li độc lập, kiểu gene quy định ốc vỏ nâu là',['A-B-.','A-bb.','aaB-.','aabb.'],0,'Cần cả enzyme A và B để tạo chất III (màu nâu): A-B-.');
 
+    // --- Nhóm 2: Bài 10-11 ---
     // --- BÀI 10: DI TRUYỀN GIỚI TÍNH VÀ DI TRUYỀN LIÊN KẾT GIỚI TÍNH ---
+    curG = G2;
     const B5='Bài 10 · Di truyền giới tính và liên kết giới tính',B6='Bài 11 · Liên kết gene',B7='Bài 11 · Hoán vị gene';
     m(B5,'Đối tượng nghiên cứu của Morgan giúp ông phát hiện ra quy luật di truyền liên kết giới tính là',['đậu Hà lan.','ong.','ruồi giấm.','chuột bạch.'],2,'Morgan nghiên cứu trên ruồi giấm (Drosophila melanogaster).');
     m(B5,'Tình trạng của ruồi giấm giúp Morgan phát hiện ra quy luật di truyền liên kết giới tính là',['màu thân.','chiều dài cánh.','màu mắt.','chiều dài râu.'],2,'Thí nghiệm lai thuận nghịch về tính trạng màu mắt ở ruồi giấm giúp Morgan phát hiện di truyền liên kết với giới tính.');
