@@ -1,9 +1,18 @@
 (() => {
   const SUBJ = 'Lịch sử 12';
   const Q = window.Q || (window.Q = []);
-  const push = item => Q.push({ ...item, sub: SUBJ });
+
+  // Các mục lớn mở/thu gọn trong trang chọn bài của Lịch sử 12
+  const G1 = 'Chủ đề 1 · Bài 7';
+  const G2 = 'Chủ đề 2 · ...';
+
+  let curG = G1;
+  const push = item => Q.push({ ...item, sub: SUBJ, g: curG });
 
   const m = (s, q, o, a, e, img = '') => push({ t: 'm', s, q, o, a, e, img });
+  const t = (s, q, st, e, img = '') => push({ t: 't', s, q, st, e, img });
+  const n = (s, q, a, e, img = '') => push({ t: 'n', s, q, a: String(a), e, img });
+
 
   const D1 = 'Đề 1 · Kháng chiến chống Pháp (1945 - 1954)';
   const D2 = 'Đề 2 · Kháng chiến chống Pháp (1945 - 1954)';
@@ -11,6 +20,8 @@
   const D4 = 'Đề 4 · Mã đề 101';
   const D5 = 'Đề 5 · TKTX 2';
 
+  // --- Nhóm 1: ---
+  curG = G1;
   // --- ĐỀ 1 ---
   m(D1, 'Một trong những điểm tương đồng giữa Cách mạng tháng Tám năm 1945 với cuộc kháng chiến chống thực dân Pháp (1945 - 1954) ở Việt Nam là', ['kết hợp sức mạnh dân tộc và sức mạnh thời đại.', 'có sự giúp đỡ của các nước xã hội chủ nghĩa.', 'có chính quyền dân chủ nhân dân trong cả nước.', 'đấu tranh ngoại giao giữ vai trò quyết định thắng lợi.'], 0, 'Huy động sức mạnh toàn dân tộc kết hợp yếu tố thời đại thuận lợi.');
   m(D1, 'Nội dung nào sau đây không phải là ý nghĩa của cuộc chiến đấu trong các đô thị phía Bắc vĩ tuyến 16 (từ 19/12/1946 đến tháng 2/1947)?', ['Buộc Pháp phải chuyển sang đánh lâu dài.', 'Tạo điều kiện cho cả nước bước vào kháng chiến lâu dài.', 'Giam chân địch trong thành phố.', 'Tiêu diệt một bộ phận sinh lực địch.'], 0, 'Ý nghĩa trực tiếp của đô thị 1946-1947 là giam chân địch và tạo điều kiện rút về căn cứ kháng chiến lâu dài.');
@@ -70,4 +81,6 @@
   m(D5, 'Nội dung nào không phản ánh đúng mục tiêu mở chiến dịch Biên giới thu - đông 1950 của Trung ương Đảng và Chính phủ Việt Nam Dân chủ Cộng hòa?', ['Khai thông biên giới Việt - Trung.', 'Tiêu diệt một bộ phận sinh lực địch.', 'Mở rộng, củng cố căn cứ địa Việt Bắc.', 'Giải phóng vùng Tây Bắc Việt Nam.'], 3, 'Mục tiêu chính là tiêu diệt sinh lực địch, khai thông biên giới Việt - Trung, mở rộng/củng cố Việt Bắc.');
   m(D5, 'Trong những năm 1951 đến năm 1953, cuộc kháng chiến chống thực dân Pháp ở Việt Nam có thuận lợi nào sau đây?', ['Thực dân Pháp phải từng bước xuống thang chiến tranh.', 'Lực lượng lãnh đạo cách mạng ngày càng trưởng thành.', 'Quần chúng sôi nổi chuẩn bị cho khởi nghĩa vũ trang.', 'Chính quyền cách mạng bước đầu được xây dựng, củng cố.'], 1, 'Đảng và bộ máy lãnh đạo ngày càng trưởng thành qua thực tiễn và Đại hội II.');
   m(D5, 'Chủ trương tác chiến của Bộ Chính trị Ban Chấp hành Trung ương Đảng Lao động Việt Nam trong đông xuân 1953 - 1954 là', ['tiêu diệt một bộ phận quan trọng sinh lực địch, giải phóng đất đai và căn cứ Việt Bắc.', 'tập trung lực lượng đánh vào tập đoàn cứ điểm mạnh nhất của địch ở Đông Dương.', 'mở rộng và củng cố căn cứ địa Việt Bắc, tạo đà thúc đẩy cuộc kháng chiến tiến lên.', 'tập trung lực lượng vào các hướng quan trọng về chiến lược mà địch tương đối yếu.'], 3, 'Đúng phương hướng tác chiến Đông - Xuân 1953 - 1954.');
-  })();
+   // --- Nhóm 2: ---
+  curG = G2;
+})();
