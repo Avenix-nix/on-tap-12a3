@@ -157,8 +157,8 @@
           function scoreMsg(ok, total) {
       const diem = Math.round((ok / total) * 100) / 10;
       let msg = '', tier = 't1';
-      if (diem < 5) { tier = 't1'; msg = 'Ồ CHÀO CON GÀ ' + diem + ' HAHA'; }
-      else if (diem < 8) { tier = 't2'; msg = 'À CON GÀ NÀY MAY MẮN ĐẤY ĐƯỢC TẬN ' + diem + ' CƠ À'; }
+      if (diem < 5) { tier = 't1'; msg = 'Ồ CHÀO CON GÀ ' + diem + ' ĐIỂM HAHA'; }
+      else if (diem < 8) { tier = 't2'; msg = 'À CON GÀ NÀY MAY MẮN ĐẤY ĐƯỢC TẬN ' + diem + ' ĐIỂM CƠ À'; }
       else if (diem < 9) { tier = 't3'; msg = 'SẮP HẾT GÀ RỒI À'; }
       else { tier = 't4'; msg = 'À CŨNG ĐƯỢC ĐẤY HẾT GÀ RỒI THÀNH NOOB RỒI! HAHA'; }
       return { diem, msg, tier };
