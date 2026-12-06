@@ -77,6 +77,36 @@
     .fb { border: 1.5px solid; border-radius: 12px; padding: 10px 12px; margin: 12px 0; }
     .roast { font-weight: 700; font-size: 16px; border: 1.5px solid var(--ac); background: var(--card); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
     details { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+    .score-hero {
+      text-align: center;
+      padding: 18px 16px;
+      margin: 12px 0 18px;
+      border-radius: 16px;
+      border: 2px solid var(--ac);
+      background: var(--okb);
+    }
+    .score-num {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--ac);
+      letter-spacing: -0.5px;
+    }
+    .score-sub {
+      margin-top: 4px;
+      color: var(--mut);
+      font-size: 14px;
+    }
+    .score-msg {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--bd);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
   </style>
 </head>
 <body>
@@ -124,14 +154,14 @@
         : q.a;
 
     // Tính điểm hệ 10 làm tròn 1 chữ số thập phân và chọn thông báo theo mức điểm
-    function scoreMsg(ok, total) {
+          function scoreMsg(ok, total) {
       const diem = Math.round((ok / total) * 100) / 10;
-      let msg = '';
-      if (diem < 5) msg = 'Ồ CHÀO CON GÀ ' + diem + ' HAHA';
-      else if (diem < 8) msg = 'À CON GÀ NÀY MAY MẮN ĐẤY ĐƯỢC TẬN ' + diem + ' CƠ À';
-      else if (diem < 9) msg = 'SẮP HẾT GÀ RỒI À';
-      else msg = 'À CŨNG ĐƯỢC ĐẤY HẾT GÀ RỒI THÀNH NOOB RỒI! HAHA';
-      return { diem, msg };
+      let msg = '', tier = 't1';
+      if (diem < 5) { tier = 't1'; msg = 'Ồ CHÀO CON GÀ ' + diem + ' HAHA'; }
+      else if (diem < 8) { tier = 't2'; msg = 'À CON GÀ NÀY MAY MẮN ĐẤY ĐƯỢC TẬN ' + diem + ' CƠ À'; }
+      else if (diem < 9) { tier = 't3'; msg = 'SẮP HẾT GÀ RỒI À'; }
+      else { tier = 't4'; msg = 'À CŨNG ĐƯỢC ĐẤY HẾT GÀ RỒI THÀNH NOOB RỒI! HAHA'; }
+      return { diem, msg, tier };
     }
 
     // 5. CÁC MÀN HÌNH ĐIỀU HƯỚNG & LÀM BÀI
@@ -309,15 +339,17 @@
     }
 
     // Màn hình 3: Hiển thị điểm hệ 10, câu thông báo mức điểm, câu sai & nút làm lại
-    function result() {
+        function result() {
       const ok = S.r.filter(x => x.ok).length;
       const bad = S.r.filter(x => !x.ok).map(x => x.id);
-      const { diem, msg } = scoreMsg(ok, S.r.length);
+      const { diem, msg, tier } = scoreMsg(ok, S.r.length);
 
       app.innerHTML =
-        '<h1>Điểm: ' + diem + '/10</h1>' +
-        '<p class="mut">Đúng ' + ok + '/' + S.r.length + ' câu (' + Math.round(ok * 100 / S.r.length) + '%)</p>' +
-        '<div class="roast">' + esc(msg) + '</div>' +
+        '<div class="score-hero ' + tier + '">' +
+          '<div class="score-num">' + diem + ' / 10 điểm</div>' +
+          '<div class="score-sub">Đúng ' + ok + '/' + S.r.length + ' câu (' + Math.round(ok * 100 / S.r.length) + '%)</div>' +
+          '<div class="score-msg">' + esc(msg) + '</div>' +
+        '</div>' +
         (bad.length
           ? '<h2>Các câu sai</h2>' + bad.map(id => {
               const q = Q[id];
@@ -332,7 +364,7 @@
       $('#hm').onclick = home;
     }
 
-    // Khởi chạy ứng dụng từ bước chọn môn
+     // Khởi chạy ứng dụng từ bước chọn môn
     subjects();
   </script>
 </body>
