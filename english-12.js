@@ -78,6 +78,24 @@
     ['Unit 3 · Green living', 'look after', 'chăm sóc', 'look after + sb/sth: chăm sóc, trông nom.'],
     ['Unit 3 · Green living', 'look up', 'tra cứu', 'look up + sth: tra cứu từ vựng, thông tin.'],
     ['Unit 3 · Green living', 'look for', 'tìm kiếm', 'look for + sb/sth: tìm kiếm ai/điều gì.']
+
+        // --- BÀI 4: URBANISATION ---
+    ['Unit 4 · Urbanisation', 'urbanisation', 'sự đô thị hóa', 'urbanisation (n): quá trình mở rộng và phát triển của đô thị.'],
+    ['Unit 4 · Urbanisation', 'neighbourhood', 'khu phố, vùng lân cận', 'neighbourhood (n): khu vực dân cư xung quanh nơi bạn sống.'],
+    ['Unit 4 · Urbanisation', 'urban', 'thuộc đô thị, thành thị', 'urban (adj): liên quan đến thành phố, đô thị (trái với rural).'],
+    ['Unit 4 · Urbanisation', 'convenience store', 'cửa hàng tiện lợi', 'convenience store (np): cửa hàng nhỏ mở cửa thuận tiện, bán đồ thiết yếu.'],
+    ['Unit 4 · Urbanisation', 'local residents', 'cư dân địa phương', 'local residents (np): những người sinh sống tại địa phương đó.'],
+    ['Unit 4 · Urbanisation', 'rush hour', 'giờ cao điểm', 'rush hour (np): khung giờ đông người và phương tiện di chuyển nhất trong ngày.'],
+    ['Unit 4 · Urbanisation', 'exhibition', 'cuộc triển lãm, buổi trưng bày', 'exhibition (n): sự kiện trưng bày tranh ảnh, hiện vật, tác phẩm...'],
+    ['Unit 4 · Urbanisation', 'bring back', 'mang lại, gợi lại, khôi phục', 'bring back (vp): mang trở lại, gợi lại ký ức hoặc khôi phục điều gì.'],
+    ['Unit 4 · Urbanisation', 'date back', 'có từ xưa, bắt nguồn từ', 'date back (vp): tồn tại từ một thời điểm trong quá khứ (thường kèm "to").'],
+    ['Unit 4 · Urbanisation', 'focus on', 'tập trung vào', 'focus on (vp): dồn sự chú ý hoặc nguồn lực vào điều gì.'],
+    ['Unit 4 · Urbanisation', 'get around', 'đi lại, di chuyển', 'get around (vp): đi lại quanh khu vực hoặc di chuyển từ nơi này sang nơi khác.'],
+    ['Unit 4 · Urbanisation', 'architecture', 'kiến trúc', 'architecture (n): nghệ thuật và kỹ thuật thiết kế, xây dựng công trình.'],
+    ['Unit 4 · Urbanisation', 'modernize', 'hiện đại hóa', 'modernize / modernise (v): làm cho trở nên hiện đại, cập nhật hơn.'],
+    ['Unit 4 · Urbanisation', 'infrastructure', 'cơ sở hạ tầng', 'infrastructure (n): hệ thống đường sá, cầu cống, điện, nước, viễn thông...'],
+    ['Unit 4 · Urbanisation', 'craft', 'nghề thủ công, đồ thủ công mỹ nghệ', 'craft (n): sản phẩm hoặc kỹ năng làm bằng tay khéo léo.'],
+
   ];
 
   // Lấy 1 đáp án đúng ở vị trí 0 + 3 đáp án nhiễu ngẫu nhiên khác đáp án đúng
