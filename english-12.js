@@ -25,7 +25,7 @@
   const U1 = 'Unit 1 · Life stories we admire';
   const U2 = 'Unit 2 · A multicultural world';
   const U3 = 'Unit 3 · Green living';
-   const U4 = 'Unit 4 · Urbanisation';
+  const U4 = 'Unit 4 · Urbanisation';
 
   m(
     U1,
@@ -78,9 +78,9 @@
     ['Unit 3 · Green living', 'turn on', 'bật, mở', 'turn on + sth: bật, mở thiết bị, đèn...'],
     ['Unit 3 · Green living', 'look after', 'chăm sóc', 'look after + sb/sth: chăm sóc, trông nom.'],
     ['Unit 3 · Green living', 'look up', 'tra cứu', 'look up + sth: tra cứu từ vựng, thông tin.'],
-    ['Unit 3 · Green living', 'look for', 'tìm kiếm', 'look for + sb/sth: tìm kiếm ai/điều gì.']
+    ['Unit 3 · Green living', 'look for', 'tìm kiếm', 'look for + sb/sth: tìm kiếm ai/điều gì.'],
 
-        // --- BÀI 4: URBANISATION ---
+    // --- BÀI 4: URBANISATION ---
     ['Unit 4 · Urbanisation', 'urbanisation', 'sự đô thị hóa', 'urbanisation (n): quá trình mở rộng và phát triển của đô thị.'],
     ['Unit 4 · Urbanisation', 'neighbourhood', 'khu phố, vùng lân cận', 'neighbourhood (n): khu vực dân cư xung quanh nơi bạn sống.'],
     ['Unit 4 · Urbanisation', 'urban', 'thuộc đô thị, thành thị', 'urban (adj): liên quan đến thành phố, đô thị (trái với rural).'],
@@ -95,8 +95,7 @@
     ['Unit 4 · Urbanisation', 'architecture', 'kiến trúc', 'architecture (n): nghệ thuật và kỹ thuật thiết kế, xây dựng công trình.'],
     ['Unit 4 · Urbanisation', 'modernize', 'hiện đại hóa', 'modernize / modernise (v): làm cho trở nên hiện đại, cập nhật hơn.'],
     ['Unit 4 · Urbanisation', 'infrastructure', 'cơ sở hạ tầng', 'infrastructure (n): hệ thống đường sá, cầu cống, điện, nước, viễn thông...'],
-    ['Unit 4 · Urbanisation', 'craft', 'nghề thủ công, đồ thủ công mỹ nghệ', 'craft (n): sản phẩm hoặc kỹ năng làm bằng tay khéo léo.'],
-
+    ['Unit 4 · Urbanisation', 'craft', 'nghề thủ công, đồ thủ công mỹ nghệ', 'craft (n): sản phẩm hoặc kỹ năng làm bằng tay khéo léo.']
   ];
 
   // Lấy 1 đáp án đúng ở vị trí 0 + 3 đáp án nhiễu ngẫu nhiên khác đáp án đúng
