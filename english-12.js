@@ -33,13 +33,44 @@
 
   // Khai báo cặp từ: [Từ tiếng Anh, Nghĩa tiếng Việt, Giải thích/Ví dụ]
   // Lưu ý: Cần ít nhất 4 từ để hệ thống lấy đủ 4 đáp án khác nhau cho mỗi câu
-  const VOCAB = [
-    ['admire', 'ngưỡng mộ, khâm phục', 'admire (v): ngưỡng mộ ai đó vì tài năng hoặc phẩm chất tốt đẹp.'],
-    ['achievement', 'thành tựu, thành tích', 'achievement (n): kết quả đạt được sau quá trình nỗ lực.'],
-    ['dedicate', 'cống hiến, tận tụy', 'dedicate (v): dành toàn bộ thời gian, công sức cho một mục tiêu.'],
-    ['inspire', 'truyền cảm hứng', 'inspire (v): tạo động lực, khơi gợi ý tưởng cho người khác.'],
-    ['perseverance', 'sự kiên trì, bền bỉ', 'perseverance (n): tiếp tục cố gắng dù gặp khó khăn.'],
-    ['generous', 'hào phóng, rộng lượng', 'generous (adj): sẵn sàng chia sẻ, giúp đỡ người khác.']
+  const VOCAB = [ 
+    // bÀI 3 GREEN LIVING
+        ['notice', '(n) bảng thông báo, sự chú ý; (v) chú ý, nhận thấy', 'notice: danh từ là bảng thông báo/sự chú ý; động từ là chú ý, nhận thấy.'],
+    ['ecotour', 'chuyến du lịch sinh thái', 'ecotour (n): chuyến du lịch sinh thái gắn với bảo vệ môi trường.'],
+    ['raise awareness', 'nâng cao nhận thức, ý thức', 'raise awareness: nâng cao nhận thức/ý thức của cộng đồng.'],
+    ['carbon footprint', 'lượng khí thải carbon', 'carbon footprint (np): tổng lượng khí thải nhà kính/carbon tạo ra từ hoạt động.'],
+    ['resource', 'tài nguyên, nguồn lực', 'resource (n): tài nguyên thiên nhiên hoặc nguồn lực.'],
+    ['efficiently', 'một cách hiệu quả', 'efficiently (adv): sử dụng nguồn lực tiết kiệm và đạt hiệu quả cao.'],
+    ['decompose', 'phân hủy', 'decompose (v): phân hủy (rác thải, chất hữu cơ...).'],
+    ['reusable bottle', 'chai tái sử dụng', 'reusable bottle (np): chai dùng lại nhiều lần để giảm rác thải.'],
+
+    ['ask about', 'hỏi về', 'ask about + sth: hỏi thông tin về điều gì.'],
+    ['care about', 'quan tâm đến', 'care about + sb/sth: quan tâm, để tâm tới ai/điều gì.'],
+    ['talk about', 'nói về', 'talk about + sth: nói chuyện, thảo luận về điều gì.'],
+    ['think about', 'nghĩ về', 'think about + sth/V-ing: suy nghĩ, cân nhắc về điều gì.'],
+    ['learn about', 'học về, tìm hiểu về', 'learn about + sth: tìm hiểu, học hỏi về một chủ đề.'],
+    ['ask for', 'xin, hỏi xin', 'ask for + sth: hỏi xin, yêu cầu điều gì.'],
+    ['apply for', 'nộp đơn xin', 'apply for + sth: nộp đơn xin việc, vị trí, học bổng.'],
+    ['apologise for', 'xin lỗi vì', 'apologise for + sth/V-ing: xin lỗi ai vì điều gì.'],
+    ['wait for', 'chờ đợi', 'wait for + sb/sth: chờ đợi ai hoặc điều gì.'],
+    ['prepare for', 'chuẩn bị cho', 'prepare for + sth: chuẩn bị trước cho một sự kiện/kỳ thi.'],
+    ['agree on', 'đồng ý về', 'agree on + sth: thống nhất, đồng ý về một ý kiến/kế hoạch.'],
+    ['base on', 'dựa trên', 'base on / be based on + sth: dựa trên cơ sở nào đó.'],
+    ['depend on', 'phụ thuộc vào', 'depend on + sb/sth: phụ thuộc vào ai/điều gì.'],
+    ['rely on', 'dựa vào, phụ thuộc vào', 'rely on + sb/sth: tin cậy, dựa vào ai/điều gì.'],
+    ['introduce to', 'giới thiệu cho', 'introduce sb/sth to sb: giới thiệu ai/cái gì cho ai.'],
+    ['refer to', 'đề cập đến, tham chiếu', 'refer to + sb/sth: nhắc đến, đề cập tới ai/điều gì.'],
+    ['respond to', 'hồi đáp, phản hồi', 'respond to + sb/sth: trả lời, phản hồi lại ai/điều gì.'],
+    ['listen to', 'lắng nghe', 'listen to + sb/sth: lắng nghe ai/điều gì.'],
+    ['explain to', 'giải thích cho', 'explain sth to sb: giải thích điều gì cho ai.'],
+    ['work out', 'tập thể dục, giải quyết', 'work out: tập thể dục/rèn luyện thể chất (hoặc tìm ra giải pháp).'],
+    ['carry out', 'thực hiện, tiến hành', 'carry out + sth: tiến hành, thực hiện kế hoạch/nhiệm vụ.'],
+    ['turn off', 'tắt', 'turn off + sth: tắt thiết bị, đèn, vòi nước...'],
+    ['turn on', 'bật, mở', 'turn on + sth: bật, mở thiết bị, đèn...'],
+    ['look after', 'chăm sóc', 'look after + sb/sth: chăm sóc, trông nom.'],
+    ['look up', 'tra cứu', 'look up + sth: tra cứu từ vựng, thông tin.'],
+    ['look for', 'tìm kiếm', 'look for + sb/sth: tìm kiếm ai/điều gì.'],
+
   ];
 
   // Hàm chọn ngẫu nhiên 3 đáp án nhiễu khác đáp án đúng và ghép thành 4 lựa chọn
