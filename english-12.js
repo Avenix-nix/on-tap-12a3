@@ -95,7 +95,7 @@
     ['Unit 4 · Urbanisation', 'architecture', 'kiến trúc', 'architecture (n): nghệ thuật và kỹ thuật thiết kế, xây dựng công trình.'],
     ['Unit 4 · Urbanisation', 'modernize', 'hiện đại hóa', 'modernize / modernise (v): làm cho trở nên hiện đại, cập nhật hơn.'],
     ['Unit 4 · Urbanisation', 'infrastructure', 'cơ sở hạ tầng', 'infrastructure (n): hệ thống đường sá, cầu cống, điện, nước, viễn thông...'],
-    ['Unit 4 · Urbanisation', 'craft', 'nghề thủ công, đồ thủ công mỹ nghệ', 'craft (n): sản phẩm hoặc kỹ năng làm bằng tay khéo léo.']
+    ['Unit 4 · Urbanisation', 'craft', 'nghề thủ công, đồ thủ công mỹ nghệ', 'craft (n): sản phẩm hoặc kỹ năng làm bằng tay khéo léo.'],
   ];
 
   // Lấy 1 đáp án đúng ở vị trí 0 + 3 đáp án nhiễu ngẫu nhiên khác đáp án đúng
