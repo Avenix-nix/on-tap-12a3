@@ -3,47 +3,30 @@
   const SUBJ = 'Tiếng Anh 12';
   const Q = window.Q || (window.Q = []);
 
-  // Hai mục lớn tách biệt trên trang chọn của môn Tiếng Anh
-  const G_PRACTICE = 'Phần 1 · Bài tập & Ngữ pháp';
-  const G_VOCAB = 'Phần 2 · Học Từ vựng (Anh ↔ Việt)';
+  // Tầng 1 (Mục lớn): đặt phần Từ vựng trọng tâm lên đầu, sau đó tới Bài tập & Ngữ pháp
+  const G_VOCAB = '★ Trọng tâm · Học Từ vựng (Anh ↔ Việt)';
+  const G_PRACTICE = 'Bài tập & Ngữ pháp';
 
-  let curG = G_PRACTICE;
-  const push = item => Q.push({ ...item, sub: SUBJ, g: curG });
+  let curG = G_VOCAB;
+  let curU = '';
 
-  // Hàm rút gọn tạo câu hỏi theo từng dạng:
-  // m = trắc nghiệm 4 lựa chọn | t = đúng/sai | n = nhập số | s = tự gõ chữ/nghĩa
-  const m = (s, q, o, a, e, img = '') => push({ t: 'm', s, q, o, a, e, img });
-  const t = (s, q, st, e, img = '') => push({ t: 't', s, q, st, e, img });
-  const n = (s, q, a, e, img = '') => push({ t: 'n', s, q, a: String(a), e, img });
-  const s = (s, q, a, e, img = '') => push({ t: 's', s, q, a, e, img });
+  // Mỗi câu lưu đủ 3 tầng: g (Mục lớn) -> u (Mục con / Unit) -> s (Mục con của mục con / Chế độ luyện)
+  const push = item => Q.push({ ...item, sub: SUBJ, g: curG, u: item.u || curU });
 
-  // =========================================================================
-  // PHẦN 1: BÀI TẬP / NGỮ PHÁP
-  // Mỗi hằng số U1, U2, U3... sẽ tự thành một mục con riêng trong Phần 1
-  // =========================================================================
-  curG = G_PRACTICE;
-  const U1 = 'Unit 1 · Life stories we admire';
-  const U2 = 'Unit 2 · A multicultural world';
-  const U3 = 'Unit 3 · Green living';
-  const U4 = 'Unit 4 · Urbanisation';
-
-  m(
-    U1,
-    'While I ______ TV last night, the phone rang.',
-    ['was watching', 'watched', 'am watching', 'have watched'],
-    0,
-    'Hành động đang diễn ra trong quá khứ (was watching) thì hành động khác xen vào (rang).'
-  );
+  const m = (s, q, o, a, e, img = '', u = curU) => push({ t: 'm', s, q, o, a, e, img, u });
+  const t = (s, q, st, e, img = '', u = curU) => push({ t: 't', s, q, st, e, img, u });
+  const n = (s, q, a, e, img = '', u = curU) => push({ t: 'n', s, q, a: String(a), e, img, u });
+  const s = (s, q, a, e, img = '', u = curU) => push({ t: 's', s, q, a, e, img, u });
 
   // =========================================================================
-  // PHẦN 2: TỪ VỰNG
-  // Gom chung tất cả từ & cụm từ theo từng Bài/Unit (không tách riêng loại)
+  // TẦNG 1 TRỌNG TÂM: TỪ VỰNG
+  // Tầng 2: Unit/Bài | Tầng 3: 4 đáp án (Anh->Việt, Việt->Anh) & Tự gõ (Anh->Việt, Việt->Anh)
   // =========================================================================
   curG = G_VOCAB;
 
-  // Cấu trúc mỗi dòng: [Bài/Unit, Tiếng Anh, Tiếng Việt, Giải thích]
+  // Cấu trúc: [Tầng 2 (Unit/Bài), Tiếng Anh, Tiếng Việt, Giải thích]
   const VOCAB = [
-    // --- BÀI 3: GREEN LIVING ---
+    // --- UNIT 3: GREEN LIVING ---
     ['Unit 3 · Green living', 'notice', '(n) bảng thông báo, sự chú ý; (v) chú ý, nhận thấy', 'notice: danh từ là bảng thông báo/sự chú ý; động từ là chú ý, nhận thấy.'],
     ['Unit 3 · Green living', 'ecotour', 'chuyến du lịch sinh thái', 'ecotour (n): chuyến du lịch sinh thái gắn với bảo vệ môi trường.'],
     ['Unit 3 · Green living', 'raise awareness', 'nâng cao nhận thức, ý thức', 'raise awareness: nâng cao nhận thức/ý thức của cộng đồng.'],
@@ -80,7 +63,7 @@
     ['Unit 3 · Green living', 'look up', 'tra cứu', 'look up + sth: tra cứu từ vựng, thông tin.'],
     ['Unit 3 · Green living', 'look for', 'tìm kiếm', 'look for + sb/sth: tìm kiếm ai/điều gì.'],
 
-    // --- BÀI 4: URBANISATION ---
+    // --- UNIT 4: URBANISATION ---
     ['Unit 4 · Urbanisation', 'urbanisation', 'sự đô thị hóa', 'urbanisation (n): quá trình mở rộng và phát triển của đô thị.'],
     ['Unit 4 · Urbanisation', 'neighbourhood', 'khu phố, vùng lân cận', 'neighbourhood (n): khu vực dân cư xung quanh nơi bạn sống.'],
     ['Unit 4 · Urbanisation', 'urban', 'thuộc đô thị, thành thị', 'urban (adj): liên quan đến thành phố, đô thị (trái với rural).'],
@@ -95,7 +78,7 @@
     ['Unit 4 · Urbanisation', 'architecture', 'kiến trúc', 'architecture (n): nghệ thuật và kỹ thuật thiết kế, xây dựng công trình.'],
     ['Unit 4 · Urbanisation', 'modernize', 'hiện đại hóa', 'modernize / modernise (v): làm cho trở nên hiện đại, cập nhật hơn.'],
     ['Unit 4 · Urbanisation', 'infrastructure', 'cơ sở hạ tầng', 'infrastructure (n): hệ thống đường sá, cầu cống, điện, nước, viễn thông...'],
-    ['Unit 4 · Urbanisation', 'craft', 'nghề thủ công, đồ thủ công mỹ nghệ', 'craft (n): sản phẩm hoặc kỹ năng làm bằng tay khéo léo.'],
+    ['Unit 4 · Urbanisation', 'craft', 'nghề thủ công, đồ thủ công mỹ nghệ', 'craft (n): sản phẩm hoặc kỹ năng làm bằng tay khéo léo.']
   ];
 
   // Lấy 1 đáp án đúng ở vị trí 0 + 3 đáp án nhiễu ngẫu nhiên khác đáp án đúng
@@ -108,7 +91,7 @@
     return [correct, ...distractors.slice(0, 3)];
   };
 
-  // Tách nghĩa tiếng Việt thành các biến thể hợp lệ (bỏ ngoặc từ loại, tách dấu phẩy/chấm phẩy)
+  // Tách nghĩa tiếng Việt thành các biến thể hợp lệ khi tự gõ
   const viVariants = vi => {
     const clean = vi.replace(/\([^)]*\)/g, '').trim();
     const parts = clean.split(/[,;/]/).map(x => x.trim()).filter(Boolean);
@@ -118,45 +101,67 @@
   const allEn = VOCAB.map(v => v[1]);
   const allVi = VOCAB.map(v => v[2]);
 
-  // 1) Trắc nghiệm 4 đáp án: Anh -> Việt
-  VOCAB.forEach(([lesson, en, vi, exp]) => {
+  // Tầng 3.1: 4 đáp án · Anh -> Việt
+  VOCAB.forEach(([unitName, en, vi, exp]) => {
     m(
-      lesson + ' · Anh → Việt',
+      '4 đáp án · Anh → Việt',
       'Chọn nghĩa tiếng Việt đúng của:\n“' + en + '”',
       build4Options(vi, allVi),
       0,
-      exp || (en + ' = ' + vi)
+      exp || (en + ' = ' + vi),
+      '',
+      unitName
     );
   });
 
-  // 2) Trắc nghiệm 4 đáp án: Việt -> Anh
-  VOCAB.forEach(([lesson, en, vi, exp]) => {
+  // Tầng 3.2: 4 đáp án · Việt -> Anh
+  VOCAB.forEach(([unitName, en, vi, exp]) => {
     m(
-      lesson + ' · Việt → Anh',
+      '4 đáp án · Việt → Anh',
       'Chọn đáp án tiếng Anh tương ứng với nghĩa:\n“' + vi + '”',
       build4Options(en, allEn),
       0,
-      exp || (vi + ' = ' + en)
+      exp || (vi + ' = ' + en),
+      '',
+      unitName
     );
   });
 
-  // 3) Tự gõ đáp án: Tiếng Anh -> Gõ nghĩa Tiếng Việt
-  VOCAB.forEach(([lesson, en, vi, exp]) => {
+  // Tầng 3.3: Tự gõ · Anh -> Việt
+  VOCAB.forEach(([unitName, en, vi, exp]) => {
     s(
-      lesson + ' · Tự gõ (Anh → Việt)',
+      'Tự gõ · Anh → Việt',
       'Nhập nghĩa tiếng Việt của:\n“' + en + '”',
       viVariants(vi),
-      exp || (en + ' = ' + vi)
+      exp || (en + ' = ' + vi),
+      '',
+      unitName
     );
   });
 
-  // 4) Tự gõ đáp án: Tiếng Việt -> Gõ từ Tiếng Anh
-  VOCAB.forEach(([lesson, en, vi, exp]) => {
+  // Tầng 3.4: Tự gõ · Việt -> Anh
+  VOCAB.forEach(([unitName, en, vi, exp]) => {
     s(
-      lesson + ' · Tự gõ (Việt → Anh)',
+      'Tự gõ · Việt → Anh',
       'Nhập từ/cụm từ tiếng Anh tương ứng với nghĩa:\n“' + vi + '”',
       en,
-      exp || (vi + ' = ' + en)
+      exp || (vi + ' = ' + en),
+      '',
+      unitName
     );
   });
+
+  // =========================================================================
+  // TẦNG 1: BÀI TẬP & NGỮ PHÁP
+  // =========================================================================
+  curG = G_PRACTICE;
+  curU = 'Unit 1 · Life stories we admire';
+
+  m(
+    'Ngữ pháp · Thì quá khứ',
+    'While I ______ TV last night, the phone rang.',
+    ['was watching', 'watched', 'am watching', 'have watched'],
+    0,
+    'Hành động đang diễn ra trong quá khứ (was watching) thì hành động khác xen vào (rang).'
+  );
 })();
