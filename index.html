@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="vi">
 <head>
+  <!-- [TAG: META-SETUP] Cấu hình mã hóa UTF-8, tiêu đề và viewport cho điện thoại -->
   <meta charset="utf-8">
   <title>Ôn tập trắc nghiệm</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <style>
-    /* Biến màu giao diện sáng / tối + chừa vùng tai thỏ/thanh điều hướng trên điện thoại */
+    /* [TAG: THEME-VARS] Biến màu giao diện sáng/tối + chừa vùng safe-area trên mobile */
     :root {
       --bg: #fafaf7; --fg: #1d1d1b; --mut: #6b6b66;
       --card: #fff; --bd: #d8d8d0; --ac: #1d6b4f;
@@ -28,6 +29,7 @@
       --okc: #6fd48c; --noc: #ff8a80; --okb: #16301f; --nob: #3a1c1a;
     }
 
+    /* [TAG: LAYOUT-BASE] Kiểu chữ, nền trang và khung chứa chính (#app) */
     html { scroll-padding-top: env(safe-area-inset-top, 0px); }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     #app { max-width: 680px; margin: 0 auto; padding: 16px; }
@@ -36,7 +38,7 @@
     .mut { color: var(--mut); font-size: 14px; }
     .q { font-size: 17px; font-weight: 600; margin: 10px 0 14px; white-space: pre-line; }
 
-    /* Giới hạn kích thước ảnh minh họa để không tràn màn hình */
+    /* [TAG: QUESTION-IMAGE] Ảnh minh họa trong câu hỏi */
     .q-img {
       display: block; max-width: 100%; max-height: 260px;
       width: auto; height: auto; object-fit: contain;
@@ -44,30 +46,74 @@
       border: 1px solid var(--bd); background: var(--card);
     }
 
+    /* [TAG: BUTTONS-STATE] Nút bấm, đáp án chọn (.sel), đúng (.ok) và sai (.no) */
     button, input { font: inherit; color: inherit; }
     button { display: block; width: 100%; text-align: left; background: var(--card); border: 1.5px solid var(--bd); border-radius: 12px; padding: 12px 14px; margin: 8px 0; cursor: pointer; }
     button.pri { background: var(--ac); border-color: var(--ac); color: var(--bg); text-align: center; font-weight: 600; }
     button:disabled { opacity: .45; }
 
-    /* Trạng thái lựa chọn và đúng/sai của đáp án */
     .sel { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
     button.ok, .fb.ok { background: var(--okb); border-color: var(--okc); }
     button.no, .fb.no { background: var(--nob); border-color: var(--noc); }
 
-    /* Khối nhóm mục lớn có thể đóng/mở bằng thẻ <details> */
+    /* [TAG: TREE-3-LEVELS] Giao diện cây chọn 3 tầng: Mục lớn -> Mục con -> Mục con của mục con */
     details.grp { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
-    details.grp summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
-    details.grp summary::-webkit-details-marker { display: none; }
-    .grp-body { margin-top: 8px; padding-left: 14px; border-left: 2px solid var(--bd); }
-    .row { display: block; padding: 8px 2px; cursor: pointer; }
+    details.grp > summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+    details.grp > summary::-webkit-details-marker { display: none; }
+    .grp-body { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--bd); }
 
+    details.u-grp { background: transparent; border: 1px solid var(--bd); border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+    details.u-grp > summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; }
+    details.u-grp > summary::-webkit-details-marker { display: none; }
+    .u-left { display: flex; align-items: center; gap: 8px; }
+    .u-body { margin-top: 6px; padding-left: 16px; border-left: 2px dashed var(--bd); }
+
+    .row { display: block; padding: 7px 2px; cursor: pointer; font-size: 15px; }
+
+    /* [TAG: SGK-VIEW-STYLE] Nút mở SGK và giao diện trang kiến thức kiểu Sách giáo khoa */
+    .btn-sgk-mini {
+      display: inline-block; width: auto; padding: 4px 10px; margin: 0;
+      font-size: 13px; font-weight: 600; border-radius: 8px;
+      border: 1px solid var(--ac); color: var(--ac); background: var(--okb);
+      flex-shrink: 0;
+    }
+    .quiz-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;
+    }
+    .sgk-box {
+      background: var(--card); border: 1.5px solid var(--bd); border-radius: 14px;
+      padding: 14px; margin: 12px 0;
+    }
+    .sgk-box h2 {
+      margin: 0 0 10px; padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--ac); color: var(--ac); font-size: 17px;
+    }
+    .sgk-search {
+      width: 100%; box-sizing: border-box; padding: 10px 12px; margin: 8px 0 4px;
+      border: 1.5px solid var(--bd); border-radius: 10px; background: var(--card);
+    }
+    .sgk-item {
+      padding: 9px 0; border-bottom: 1px dashed var(--bd);
+    }
+    .sgk-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .sgk-word { font-weight: 700; color: var(--ac); font-size: 16px; }
+    .sgk-pos { font-size: 13px; color: var(--mut); font-style: italic; }
+    .sgk-ex { font-size: 14px; color: var(--mut); margin-top: 3px; }
+    .sgk-gram {
+      background: var(--bg); border-left: 3px solid var(--ac);
+      border-radius: 8px; padding: 10px 12px; margin: 10px 0; white-space: pre-line;
+    }
+    .sgk-gram-title { font-weight: 700; margin-bottom: 4px; }
+    .sgk-note { font-size: 14px; color: var(--okc); margin-top: 6px; }
+
+    /* [TAG: QUESTION-INPUTS] Khung nhận định Đúng/Sai (t), ô tự gõ (n/s) và phản hồi (.fb) */
     .st { border: 1px solid var(--bd); border-radius: 12px; padding: 10px; margin: 8px 0; background: var(--card); }
     .tf { display: flex; gap: 8px; }
     .tf button { margin: 6px 0 0; text-align: center; }
     input#num { width: 100%; box-sizing: border-box; padding: 12px; border: 1.5px solid var(--bd); border-radius: 12px; background: var(--card); }
     .fb { border: 1.5px solid; border-radius: 12px; padding: 10px 12px; margin: 12px 0; }
 
-    /* Khối điểm + thông báo nổi bật nhất ở trang tổng kết */
+    /* [TAG: SCORE-HERO-ANIM] Khối điểm + thông báo + hiệu ứng rung/nhấp nháy ở trang kết quả */
     .score-hero {
       text-align: center;
       padding: 18px 16px;
@@ -99,7 +145,6 @@
       text-transform: uppercase;
     }
 
-    /* Hiệu ứng rung nhẹ và nhấp nháy theo mức điểm */
     @keyframes scoreShake {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-5px) rotate(-0.6deg); }
@@ -112,7 +157,6 @@
       50% { opacity: 0.55; }
     }
 
-    /* t1: < 5 điểm | t2: 5–<8 điểm | t3: 8–<9 điểm | t4: 9–10 điểm */
     .score-hero.t1 { border-color: var(--noc); background: var(--nob); animation: scoreShake .5s ease; }
     .score-hero.t1 .score-num, .score-hero.t1 .score-msg { color: var(--noc); }
 
@@ -126,27 +170,31 @@
     .score-hero.t4 .score-num { color: var(--okc); }
     .score-hero.t4 .score-msg { color: var(--okc); animation: msgPulse 1.1s ease-in-out 3; }
 
-    details:not(.grp) { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+    details:not(.grp):not(.u-grp) { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
   </style>
 </head>
 <body>
+  <!-- [TAG: APP-ROOT] Vùng chứa động được render bởi các hàm màn hình bên dưới -->
   <div id="app"></div>
 
-  <!-- Nạp dữ liệu từng môn; mỗi file tự push câu hỏi vào window.Q -->
+  <!-- [TAG: DATA-SOURCES] Nạp file câu hỏi & file nội dung SGK tách riêng của từng môn -->
   <script src="sinh-12.js"></script>
   <script src="english-12.js"></script>
+  <script src="english-12-sgk.js"></script>
   <script src="tin-12.js"></script>
   <script src="su-12.js"></script>
-
+  <script src="toan-12.js"></script>
+  <script src="toan-12-sgk.js"></script>
+  
   <script>
+    /* [TAG: CORE-HELPERS] Biến toàn cục Q, SGK, xáo trộn mảng sh(), lưu câu sai localStorage (W) */
     const Q = window.Q || [];
-    let curSub = ''; // Môn đang được chọn hiện tại
+    const SGK = window.SGK || [];
+    let curSub = '';
 
     const $ = s => document.querySelector(s), app = $('#app');
-    // Chống lỗi XSS / vỡ HTML khi hiển thị chuỗi có ký tự <, >, &
     const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
-    // Xáo trộn mảng theo thuật toán Fisher-Yates (không làm đổi mảng gốc)
     const sh = a => {
       a = [...a];
       for (let i = a.length - 1; i > 0; i--) {
@@ -156,21 +204,19 @@
       return a;
     };
 
-    // Lưu danh sách chỉ số câu làm sai (W) vào localStorage để luyện lại sau
     let W = new Set();
     try { W = new Set(JSON.parse(localStorage.getItem('sh12w') || '[]')); } catch (e) {}
     const save = () => { try { localStorage.setItem('sh12w', JSON.stringify([...W])); } catch (e) {} };
 
-    let S; // Trạng thái phiên làm bài hiện tại (ids, i, r, base, p, a, c)
+    let S;
 
-    // Chuẩn hóa chuỗi đáp án để hiển thị ở trang tổng kết khi làm sai
+    /* [TAG: SCORE-LOGIC] Chuẩn hóa đáp án hiển thị (ansT) và tính điểm + thông báo (scoreMsg) */
     const ansT = q => q.t == 'm'
       ? q.o[q.a]
       : q.t == 't'
         ? q.st.map((x, k) => 'abcd'[k] + ') ' + (x[1] ? 'Đúng' : 'Sai')).join('; ')
         : Array.isArray(q.a) ? q.a[0] : q.a;
 
-    // Tính điểm hệ 10 (làm tròn 1 chữ số thập phân) và trả về thông báo + mức hiển thị
     function scoreMsg(ok, total) {
       const diem = Math.round((ok / total) * 100) / 10;
       let msg = '', tier = 't1';
@@ -181,7 +227,95 @@
       return { diem, msg, tier };
     }
 
-    // Màn hình chọn môn nếu có nhiều hơn 1 môn
+    /* [TAG: SGK-RENDER] Trang đọc kiến thức SGK theo Unit (tìm được trong file *-sgk.js) */
+    const findBook = (sub, unit) => SGK.find(b => (!sub || b.sub === sub) && b.u === unit);
+
+    function openBook(unit, fromQuiz = false) {
+      const book = findBook(curSub, unit);
+      const backLabel = fromQuiz ? '← Quay lại câu hỏi đang làm' : '← Quay lại trang chọn';
+      const goBack = () => fromQuiz ? show(true) : home();
+
+      if (!book) {
+        app.innerHTML =
+          '<h1>Nội dung SGK</h1>' +
+          '<p class="mut">Chưa có dữ liệu SGK cho bài: <b>' + esc(unit) + '</b></p>' +
+          '<button class="pri" id="bkBack">' + backLabel + '</button>';
+        $('#bkBack').onclick = goBack;
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      const renderSections = (kw = '') => {
+        const q = kw.trim().toLowerCase();
+        const hit = text => !q || String(text).toLowerCase().includes(q);
+
+        const vocabList = (book.vocab || []).filter(v => hit(v.word) || hit(v.mean) || hit(v.ex));
+        const gramList = (book.grammar || []).filter(g => hit(g.name) || hit(g.rule) || hit(g.example) || hit(g.note));
+        const tipList = (book.tips || []).filter(t => hit(t));
+
+        let html = '';
+
+        if (vocabList.length) {
+          html +=
+            '<div class="sgk-box">' +
+              '<h2>I. Từ vựng & Cụm từ trọng tâm (' + vocabList.length + ')</h2>' +
+              vocabList.map(v =>
+                '<div class="sgk-item">' +
+                  '<div><span class="sgk-word">' + esc(v.word) + '</span> ' +
+                  (v.pos ? '<span class="sgk-pos">(' + esc(v.pos) + ')</span>' : '') +
+                  ': ' + esc(v.mean) + '</div>' +
+                  (v.ex ? '<div class="sgk-ex">Ví dụ: <i>' + esc(v.ex) + '</i></div>' : '') +
+                '</div>'
+              ).join('') +
+            '</div>';
+        }
+
+        if (gramList.length) {
+          html +=
+            '<div class="sgk-box">' +
+              '<h2>II. Ngữ pháp & Kiến thức trọng tâm</h2>' +
+              gramList.map(g =>
+                '<div class="sgk-gram">' +
+                  '<div class="sgk-gram-title">' + esc(g.name) + '</div>' +
+                  '<div>' + esc(g.rule) + '</div>' +
+                  (g.example ? '<div class="sgk-ex" style="margin-top:6px"><b>Ví dụ:</b>\n' + esc(g.example) + '</div>' : '') +
+                  (g.note ? '<div class="sgk-note"><b>Lưu ý:</b> ' + esc(g.note) + '</div>' : '') +
+                '</div>'
+              ).join('') +
+            '</div>';
+        }
+
+        if (tipList.length) {
+          html +=
+            '<div class="sgk-box">' +
+              '<h2>III. Ghi nhớ nhanh</h2>' +
+              tipList.map(t => '<div class="sgk-item">• ' + esc(t) + '</div>').join('') +
+            '</div>';
+        }
+
+        if (!html) {
+          html = '<p class="mut">Không tìm thấy từ khóa "' + esc(kw) + '" trong bài này.</p>';
+        }
+        return html;
+      };
+
+      app.innerHTML =
+        '<button class="pri" id="bkTopBack">' + backLabel + '</button>' +
+        '<h1>📖 ' + esc(book.title || unit) + '</h1>' +
+        (book.overview ? '<p class="mut">' + esc(book.overview) + '</p>' : '') +
+        '<input class="sgk-search" id="sgkSearch" type="text" placeholder="Tìm nhanh từ vựng, cấu trúc trong bài...">' +
+        '<div id="sgkBody">' + renderSections('') + '</div>' +
+        '<button class="pri" id="bkBotBack">' + backLabel + '</button>';
+
+      $('#sgkSearch').oninput = e => {
+        $('#sgkBody').innerHTML = renderSections(e.target.value);
+      };
+      $('#bkTopBack').onclick = goBack;
+      $('#bkBotBack').onclick = goBack;
+      window.scrollTo(0, 0);
+    }
+
+    /* [TAG: SCREEN-SUBJECTS] Màn hình chọn môn học */
     function subjects() {
       const subs = [...new Set(Q.map(q => q.sub).filter(Boolean))];
       if (subs.length === 1) {
@@ -203,30 +337,77 @@
       });
     }
 
-    // Màn hình chọn mục lớn (q.g) và mục con (q.s) trong môn hiện tại
+    /* [TAG: SCREEN-HOME-3LVL] Trang chọn nội dung 3 tầng & đồng bộ checkbox (syncParentChecks) */
+    function syncParentChecks() {
+      document.querySelectorAll('.u-chk').forEach(uc => {
+        const g = uc.dataset.g;
+        const u = uc.dataset.u;
+        const leafPeers = [...document.querySelectorAll('.leaf[data-g="' + g + '"][data-u="' + u + '"]')];
+        if (leafPeers.length) {
+          uc.checked = leafPeers.every(x => x.checked);
+          uc.indeterminate = !uc.checked && leafPeers.some(x => x.checked);
+        }
+      });
+
+      document.querySelectorAll('.grp-chk').forEach(gc => {
+        const g = gc.dataset.g;
+        const leafPeers = [...document.querySelectorAll('.leaf[data-g="' + g + '"]')];
+        if (leafPeers.length) {
+          gc.checked = leafPeers.every(x => x.checked);
+          gc.indeterminate = !gc.checked && leafPeers.some(x => x.checked);
+        }
+      });
+    }
+
     function home() {
       const pool = Q.map((q, i) => ({ q, i })).filter(x => !curSub || x.q.sub === curSub);
       const bad = [...W].filter(i => Q[i] && (!curSub || Q[i].sub === curSub));
+      const subBooks = SGK.filter(b => !curSub || b.sub === curSub);
 
-      // Gom câu hỏi theo cấu trúc: Mục lớn (g) -> Mục con (s) -> Số câu
-      const groups = new Map();
+      const tree = new Map();
       pool.forEach(({ q }) => {
         const g = q.g || 'Nội dung ôn tập';
-        if (!groups.has(g)) groups.set(g, new Map());
-        const subMap = groups.get(g);
-        subMap.set(q.s, (subMap.get(q.s) || 0) + 1);
+        const u = q.u || 'Chủ đề chung';
+        const s = q.s || 'Bài luyện';
+        if (!tree.has(g)) tree.set(g, new Map());
+        const uMap = tree.get(g);
+        if (!uMap.has(u)) uMap.set(u, new Map());
+        const sMap = uMap.get(u);
+        sMap.set(s, (sMap.get(s) || 0) + 1);
       });
 
       let gIdx = 0;
-      const groupsHtml = [...groups.entries()].map(([gName, subMap]) => {
+      const groupsHtml = [...tree.entries()].map(([gName, uMap]) => {
         const gi = gIdx++;
-        const totalInGrp = [...subMap.values()].reduce((a, b) => a + b, 0);
-        const subHtml = [...subMap.entries()].map(([sName, cnt]) =>
-          '<label class="row">' +
-            '<input type="checkbox" class="sec" data-g="' + gi + '" value="' + esc(sName) + '" checked> ' +
-            esc(sName) + ' <span class="mut">(' + cnt + ' câu)</span>' +
-          '</label>'
-        ).join('');
+        let totalInGrp = 0;
+        let uIdx = 0;
+
+        const uHtml = [...uMap.entries()].map(([uName, sMap]) => {
+          const ui = uIdx++;
+          const totalInU = [...sMap.values()].reduce((a, b) => a + b, 0);
+          totalInGrp += totalInU;
+          const hasBook = !!findBook(curSub, uName);
+
+          const leafHtml = [...sMap.entries()].map(([sName, cnt]) =>
+            '<label class="row">' +
+              '<input type="checkbox" class="leaf" data-g="' + gi + '" data-u="' + ui + '" data-key="' + esc(gName + '||' + uName + '||' + sName) + '" checked> ' +
+              esc(sName) + ' <span class="mut">(' + cnt + ' câu)</span>' +
+            '</label>'
+          ).join('');
+
+          return (
+            '<details class="u-grp" open>' +
+              '<summary>' +
+                '<span class="u-left">' +
+                  '<input type="checkbox" class="u-chk" data-g="' + gi + '" data-u="' + ui + '" checked onclick="event.stopPropagation()"> ' +
+                  '<span>▸ ' + esc(uName) + ' <span class="mut">(' + totalInU + ' câu)</span></span>' +
+                '</span>' +
+                (hasBook ? '<button type="button" class="btn-sgk-mini" data-unit="' + esc(uName) + '">📖 SGK</button>' : '') +
+              '</summary>' +
+              '<div class="u-body">' + leafHtml + '</div>' +
+            '</details>'
+          );
+        }).join('');
 
         return (
           '<details class="grp" open>' +
@@ -234,44 +415,76 @@
               '<input type="checkbox" class="grp-chk" data-g="' + gi + '" checked onclick="event.stopPropagation()"> ' +
               '<span>▸ ' + esc(gName) + ' <span class="mut">(' + totalInGrp + ' câu)</span></span>' +
             '</summary>' +
-            '<div class="grp-body">' + subHtml + '</div>' +
+            '<div class="grp-body">' + uHtml + '</div>' +
           '</details>'
         );
       }).join('');
 
+      // Khối danh mục nội dung SGK tổng hợp của môn ở ngay đầu trang chọn
+      const sgkShelfHtml = subBooks.length
+        ? '<details class="grp">' +
+            '<summary><span>📖 Nội dung Sách giáo khoa (' + subBooks.length + ' bài)</span></summary>' +
+            '<div class="grp-body">' +
+              subBooks.map(b =>
+                '<button type="button" class="sgk-open-btn" data-unit="' + esc(b.u) + '">📖 ' + esc(b.title || b.u) + '</button>'
+              ).join('') +
+            '</div>' +
+          '</details>'
+        : '';
+
       app.innerHTML =
         '<h1>' + esc(curSub || 'Ôn tập') + '</h1>' +
-        '<p class="mut">' + pool.length + ' câu · bấm vào từng mục lớn để mở/thu gọn mục con</p>' +
+        '<p class="mut">' + pool.length + ' câu · cấu trúc 3 tầng: Mục lớn → Mục con → Mục con của mục con</p>' +
+        sgkShelfHtml +
         groupsHtml +
         '<button class="pri" id="go">Bắt đầu</button>' +
         (bad.length ? '<button id="rw">Làm lại ' + bad.length + ' câu từng làm sai</button>' : '') +
         '<button id="backSub">Đổi môn</button>';
 
-      // Đồng bộ checkbox mục lớn <-> các checkbox mục con bên trong
-      document.querySelectorAll('.grp-chk').forEach(gc => {
-        gc.onchange = () => {
-          document.querySelectorAll('.sec[data-g="' + gc.dataset.g + '"]').forEach(sc => sc.checked = gc.checked);
-        };
-      });
-      document.querySelectorAll('.sec').forEach(sc => {
-        sc.onchange = () => {
-          const peers = [...document.querySelectorAll('.sec[data-g="' + sc.dataset.g + '"]')];
-          const gc = $('.grp-chk[data-g="' + sc.dataset.g + '"]');
-          gc.checked = peers.every(x => x.checked);
-          gc.indeterminate = !gc.checked && peers.some(x => x.checked);
+      document.querySelectorAll('.btn-sgk-mini, .sgk-open-btn').forEach(btn => {
+        btn.onclick = e => {
+          e.preventDefault();
+          e.stopPropagation();
+          openBook(btn.dataset.unit, false);
         };
       });
 
+      document.querySelectorAll('.grp-chk').forEach(gc => {
+        gc.onchange = () => {
+          const g = gc.dataset.g;
+          document.querySelectorAll('.u-chk[data-g="' + g + '"]').forEach(uc => {
+            uc.checked = gc.checked;
+            uc.indeterminate = false;
+          });
+          document.querySelectorAll('.leaf[data-g="' + g + '"]').forEach(lf => lf.checked = gc.checked);
+        };
+      });
+
+      document.querySelectorAll('.u-chk').forEach(uc => {
+        uc.onchange = () => {
+          document.querySelectorAll('.leaf[data-g="' + uc.dataset.g + '"][data-u="' + uc.dataset.u + '"]')
+            .forEach(lf => lf.checked = uc.checked);
+          syncParentChecks();
+        };
+      });
+
+      document.querySelectorAll('.leaf').forEach(lf => {
+        lf.onchange = syncParentChecks;
+      });
+
       $('#go').onclick = () => {
-        const c = new Set([...document.querySelectorAll('.sec:checked')].map(x => x.value));
-        const ids = pool.filter(x => c.has(x.q.s)).map(x => x.i);
+        const selectedKeys = new Set([...document.querySelectorAll('.leaf:checked')].map(x => x.dataset.key));
+        const ids = pool.filter(({ q }) => {
+          const key = (q.g || 'Nội dung ôn tập') + '||' + (q.u || 'Chủ đề chung') + '||' + (q.s || 'Bài luyện');
+          return selectedKeys.has(key);
+        }).map(x => x.i);
         if (ids.length) start(ids);
       };
       if (bad.length) $('#rw').onclick = () => start(bad);
       $('#backSub').onclick = subjects;
     }
 
-    // Khởi tạo lượt làm bài: xáo trộn danh sách câu và thứ tự đáp án/nhận định
+    /* [TAG: QUIZ-ENGINE] Khởi tạo làm bài (start), kiểm tra nút (ready), hiển thị câu (show), chấm điểm (check), chuyển câu (next) */
     function start(ids, base) {
       S = { ids: sh(ids), i: 0, r: [], base: base || ids };
       S.p = S.ids.map(id => {
@@ -281,36 +494,49 @@
       show();
     }
 
-    // Chỉ bật nút "Kiểm tra" khi người dùng đã chọn/nhập đủ dữ liệu cho câu hiện tại
     function ready(q) {
       const ok = q.t == 'm' ? S.a !== null : q.t == 't' ? Object.keys(S.a).length == 4 : S.a.trim() !== '';
       $('#chk').disabled = !ok;
     }
 
-    // Hiển thị câu hỏi hiện tại theo dạng: m (4 đáp án), t (đúng/sai), n (số), s (tự gõ chữ)
-    function show() {
+    function show(keepState = false) {
       const q = Q[S.ids[S.i]], p = S.p[S.i];
-      S.a = q.t == 'm' ? null : q.t == 't' ? {} : '';
-      S.c = false; // Đã bấm Kiểm tra chưa
+      if (!keepState) {
+        S.a = q.t == 'm' ? null : q.t == 't' ? {} : '';
+        S.c = false;
+      }
 
-      let b = '<div class="mut">Câu ' + (S.i + 1) + '/' + S.ids.length + ' · ' + esc(q.s) + '</div><div class="q">' + esc(q.q) + '</div>';
+      const meta = [q.u, q.s].filter(Boolean).join(' · ');
+      const hasBook = !!(q.u && findBook(curSub, q.u));
+
+      let b =
+        '<div class="quiz-top">' +
+          '<div class="mut">Câu ' + (S.i + 1) + '/' + S.ids.length + (meta ? ' · ' + esc(meta) : '') + '</div>' +
+          (hasBook ? '<button type="button" class="btn-sgk-mini" id="quizSgkBtn">📖 Xem SGK bài này</button>' : '') +
+        '</div>' +
+        '<div class="q">' + esc(q.q) + '</div>';
+
       if (q.img) b += '<img class="q-img" src="' + esc(q.img) + '" alt="Hình minh họa câu hỏi" loading="lazy">';
 
-      if (q.t == 'm') b += p.map((k, j) => '<button class="opt" data-k="' + k + '">' + 'ABCD'[j] + '. ' + esc(q.o[k]) + '</button>').join('');
-      else if (q.t == 't') b += p.map((k, j) => '<div class="st"><div>' + 'abcd'[j] + ') ' + esc(q.st[k][0]) + '</div><div class="tf" data-k="' + k + '"><button data-v="1">Đúng</button><button data-v="0">Sai</button></div></div>').join('');
-      else b += '<input id="num" ' + (q.t == 'n' ? 'inputmode="decimal"' : 'type="text"') + ' placeholder="Nhập đáp án" autocomplete="off">';
+      if (q.t == 'm') b += p.map((k, j) => '<button class="opt' + (S.a === k ? ' sel' : '') + '" data-k="' + k + '">' + 'ABCD'[j] + '. ' + esc(q.o[k]) + '</button>').join('');
+      else if (q.t == 't') b += p.map((k, j) => '<div class="st"><div>' + 'abcd'[j] + ') ' + esc(q.st[k][0]) + '</div><div class="tf" data-k="' + k + '"><button data-v="1"' + (S.a[k] === 1 ? ' class="sel"' : '') + '>Đúng</button><button data-v="0"' + (S.a[k] === 0 ? ' class="sel"' : '') + '>Sai</button></div></div>').join('');
+      else b += '<input id="num" ' + (q.t == 'n' ? 'inputmode="decimal"' : 'type="text"') + ' placeholder="Nhập đáp án" autocomplete="off" value="' + esc(S.a || '') + '">';
 
       app.innerHTML = b + '<div id="fb"></div><button class="pri" id="chk" disabled>Kiểm tra</button>';
+
+      if (hasBook) {
+        $('#quizSgkBtn').onclick = () => openBook(q.u, true);
+      }
 
       if (q.t == 'm') document.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (S.c) return; S.a = +b.dataset.k; document.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x == b)); ready(q); });
       else if (q.t == 't') document.querySelectorAll('.tf button').forEach(b => b.onclick = () => { if (S.c) return; S.a[b.parentNode.dataset.k] = +b.dataset.v; [...b.parentNode.children].forEach(x => x.classList.toggle('sel', x == b)); ready(q); });
       else $('#num').oninput = e => { S.a = e.target.value; ready(q); };
 
+      ready(q);
       $('#chk').onclick = () => S.c ? next() : check(q);
       window.scrollTo(0, 0);
     }
 
-    // Chấm đáp án, cập nhật danh sách câu sai W và hiển thị giải thích
     function check(q) {
       S.c = true;
       let ok;
@@ -335,7 +561,6 @@
           });
         });
       } else if (q.t == 's') {
-        // Chuẩn hóa khoảng trắng và chữ thường để chấm linh hoạt cho câu tự gõ
         const norm = v => String(v).trim().toLowerCase().replace(/\s+/g, ' ');
         const g = norm(S.a);
         const list = Array.isArray(q.a) ? q.a : [q.a];
@@ -360,7 +585,7 @@
       S.i < S.ids.length ? show() : result();
     }
 
-    // Màn hình tổng kết: hiển thị khối điểm/thông báo nổi bật, các câu sai và nút luyện lại
+    /* [TAG: SCREEN-RESULT] Trang tổng kết điểm, câu sai và làm lại */
     function result() {
       const ok = S.r.filter(x => x.ok).length;
       const bad = S.r.filter(x => !x.ok).map(x => x.id);
@@ -386,6 +611,7 @@
       $('#hm').onclick = home;
     }
 
+    /* [TAG: ENTRY-POINT] Khởi chạy ứng dụng */
     subjects();
   </script>
 </body>
