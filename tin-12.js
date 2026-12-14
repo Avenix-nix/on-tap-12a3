@@ -801,4 +801,3 @@
     ['Muốn thay đổi nội dung phải sửa HTML, không sửa CSS.', 1]
   ], 'CSS chỉ điều khiển cách trình bày/định dạng; thay đổi nội dung văn bản phải sửa ở HTML.');
 })();
-

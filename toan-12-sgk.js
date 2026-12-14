@@ -41,4 +41,60 @@
       'Nhớ kiểm tra dấu tọa độ theo chiều các trục Ox, Oy, Oz trên hình vẽ.'
     ]
   });
+
+  // =========================================================================
+  // BỔ SUNG ĐỀ KIỂM TRA VECTƠ & TỌA ĐỘ OXYZ (PHẦN I, II, III)
+  // =========================================================================
+  addBook('Đề kiểm tra · Vectơ & Tọa độ Oxyz', {
+    title: 'Đề kiểm tra Vectơ & Hệ tọa độ Oxyz (Đầy đủ 3 phần)',
+    overview: 'Tổng hợp đề bài, đáp án chuẩn và lời giải chi tiết cho Phần I (12 câu trắc nghiệm), Phần II (2 câu đúng/sai) và Phần III (2 câu trả lời ngắn).',
+    vocab: [
+      { word: 'Hình chiếu lên (Oxy), (Oyz), (Oxz)', mean: 'Chiếu lên mặt phẳng nào thì giữ nguyên 2 tọa độ của mặt phẳng đó, tọa độ còn lại bằng 0.' },
+      { word: 'Hình chiếu lên Ox, Oy, Oz', mean: 'Chiếu lên trục nào thì giữ nguyên tọa độ trục đó, 2 tọa độ còn lại bằng 0.' },
+      { word: 'Quy tắc hình hộp ABCD.A\'B\'C\'D\'', mean: 'AC\' = AB + AD + AA\' (vectơ).' },
+      { word: 'Trọng tâm tứ diện ABCD', mean: 'G là trung điểm đoạn nối hai trung điểm cạnh đối MN; GA + GB + GC + GD = 0 (vectơ).' }
+    ],
+    grammar: [
+      {
+        name: 'Phần I · Câu 1 – Câu 6 (Trắc nghiệm 4 lựa chọn)',
+        rule: 'Đáp án chuẩn: 1.D | 2.C | 3.D | 4.A | 5.B | 6.B',
+        example:
+          '• Câu 1: Chiếu M(3; -1; 1) lên (Oyz) ⇒ (0; -1; 1) → Chọn D.\n' +
+          '• Câu 2: cos(i, u) = -√3 / (1·2) = -√3/2 ⇒ góc 150° → Chọn C.\n' +
+          '• Câu 3: 2MN = AB + DC nên D (2MN = AB + AC + AD) là khẳng định sai → Chọn D.\n' +
+          '• Câu 4: C = B + D - A = (2+1-1; 1-1-0; 2+1-1) = (2; 0; 2) → Chọn A.\n' +
+          '• Câu 5: cos(a, b) = (-15) / (5·13) = -3/13 → Chọn B.\n' +
+          '• Câu 6: P = 2N - M = (5; 9; -10) ⇒ KP = (6; 6; -11) → Chọn B.'
+      },
+      {
+        name: 'Phần I · Câu 7 – Câu 12 (Trắc nghiệm 4 lựa chọn)',
+        rule: 'Đáp án chuẩn: 7.C | 8.D | 9.C | 10.A | 11.A | 12.D',
+        example:
+          '• Câu 7: Chiếu M(3; 1; -1) lên trục Oy ⇒ (0; 1; 0) → Chọn C.\n' +
+          '• Câu 8: Quy tắc hình hộp AC\' = AB + AA\' + AD → Chọn D.\n' +
+          '• Câu 9: u = 2(2; -3; 3) + 3(0; 2; -1) - 2(3; -1; 5) = (-2; 2; -7) → Chọn C.\n' +
+          '• Câu 10: u = (1; 3), v = (2; -1) ⇒ u·v = 2 - 3 = -1 → Chọn A.\n' +
+          '• Câu 11: Trung điểm M của AB có tọa độ ((3-1)/2; (1+5)/2; (-1+7)/2) = (1; 3; 3) → Chọn A.\n' +
+          '• Câu 12: Tâm O của hình bình hành ABCD là trung điểm AC và BD ⇒ SA + SC = 2SO = SB + SD → Chọn D.'
+      },
+      {
+        name: 'Phần II · Câu 1 & Câu 2 (Trắc nghiệm Đúng / Sai)',
+        rule: 'Câu 1: a) Đúng | b) Sai | c) Sai | d) Đúng — Câu 2: a) Sai | b) Đúng | c) Sai | d) Đúng',
+        example:
+          '• Câu 1: N là trung điểm CD nên MC + MD = 2MN (a Đúng); AD + BC = 2MN ≠ MN (b Sai); MA + MB = vectơ 0 chứ không phải số 0 (c Sai); G là trọng tâm tứ diện nên GA + GB + GC + GD = vectơ 0 (d Đúng).\n' +
+          '• Câu 2: a·c = 0 ⇒ cos(a, c) = 0 (a Sai); a·b = -1 + 1 + 0 = 0 ⇒ a ⊥ b (b Đúng); c·b = 2 ≠ 0 (c Sai); |c| = √(1² + 1² + 1²) = √3 (d Đúng).'
+      },
+      {
+        name: 'Phần III · Câu 1 & Câu 2 (Trả lời ngắn)',
+        rule: 'Đáp án chuẩn: Câu 1 = 7 | Câu 2 = 81,9',
+        example:
+          '• Câu 1: Điểm thuộc (Oxy) có z = 0 là Q(2; 1; 0) ⇒ a = 2, b = 1, c = 0 ⇒ T = 2(2) + 3(1) + 4(0) = 7.\n' +
+          '• Câu 2: c = 50·sin(48°) ≈ 37,1572; OH = 50·cos(48°) ≈ 33,4565; a = OH·cos(64°) ≈ 14,6664; b = OH·sin(64°) ≈ 30,0705 ⇒ S = a + b + c ≈ 81,894 → làm tròn 81,9.'
+      }
+    ],
+    tips: [
+      'Cẩn thận phân biệt vectơ 0 và số 0 trong các câu hỏi trắc nghiệm Đúng/Sai.',
+      'Với bài toán tọa độ máy bay trong không gian Oxyz, tính chính xác a, b, c rồi mới cộng tổng và làm tròn ở bước cuối.'
+    ]
+  });
 })();
