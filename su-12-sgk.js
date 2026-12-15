@@ -1,4 +1,4 @@
-// [TAG: SGK-SU-12] Tổng hợp câu hỏi và đáp án đúng Lịch sử 12 (Phương án A: từng bài/đề)
+// [TAG: SGK-SU-12] Tổng hợp câu hỏi, đáp án đúng và giải thích Lịch sử 12
 (() => {
   const SUBJ = 'Sử 12';
   const SGK = window.SGK || (window.SGK = []);
@@ -20,10 +20,12 @@
       const letter = LETTERS[item.a] ?? '';
       const ansText = Array.isArray(item.o) ? item.o[item.a] : item.a;
       const formattedAns = letter ? `${letter}. ${ansText}` : `${ansText}`;
+      const explain = item.e ? `\nGiải thích: ${item.e}` : '';
 
       return {
         name: `${idx + 1}. ${item.q}`,
-        rule: `Đáp án: ${formattedAns}`
+        rule: `Đáp án: ${formattedAns}${explain}`,
+        example: item.e || ''
       };
     });
 
@@ -31,7 +33,7 @@
       sub: SUBJ,
       u: unit,
       title: `${unit} — Hỏi & Đáp (${items.length} câu)`,
-      overview: `Danh sách câu hỏi và đáp án đúng của ${unit}.`,
+      overview: `Danh sách câu hỏi, đáp án đúng và giải thích lý do chọn của ${unit}.`,
       grammar
     });
   }
