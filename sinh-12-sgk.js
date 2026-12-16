@@ -6,6 +6,100 @@
 
   const addBook = (u, data) => SGK.push({ sub: SUBJ, u, ...data });
 
+    addBook('Bài 1 · DNA và cơ chế tái bản DNA (Phần 1)', {
+    title: 'Mẹo nhận diện & phương án giải nhanh · Cấu tạo DNA',
+    overview: 'Nắm nhanh cấu trúc mạch kép, nguyên tắc bổ sung và công thức quy đổi chiều dài – số nu – liên kết hydrogen.',
+    vocab: [],
+    grammar: [
+      {
+        name: '1. Cấu tạo & Nguyên tắc bổ sung (NTBS)',
+        rule: 'DNA mạch kép gồm 2 mạch song song, ngược chiều (3\'→5\' và 5\'→3\'). Đơn phân là 4 loại nu (A, T, G, C). NTBS: A = T (2 liên kết H), G = C (3 liên kết H) → A + G = T + C = 50% N.',
+        example:
+          'Phương án làm nhanh:\n' +
+          '• Đọc mạch bổ sung: đổi A↔T, G↔C rồi đảo chiều (3\'↔5\').\n' +
+          '• %G = 50% - %A (hoặc 50% - %T).\n' +
+          '• RNA dùng Uracil (U), không có Thymine (T).',
+        note: 'Bẫy: Liên kết cộng hóa trị nằm dọc theo mạch đơn; liên kết hydrogen nối giữa 2 mạch bổ sung.'
+      },
+      {
+        name: '2. Công thức L, N, chu kì xoắn (C) & liên kết H',
+        rule: '1 nu ≈ 3,4 Å = 0,34 nm. 1 chu kì xoắn = 10 cặp nu = 20 nu, cao 34 Å = 3,4 nm. Tổng nu: N = 2 × (L / 3,4) = 20 × C. Liên kết hydrogen: H = 2A + 3G.',
+        example:
+          'Phương án làm nhanh:\n' +
+          '• Đổi đơn vị trước khi tính: 1 nm = 10 Å; 1 µm = 10.000 Å.\n' +
+          '• Biết L (Å) → số nu trên 1 mạch = L / 3,4 → nhân 2 ra N.\n' +
+          '• Biết số cặp A-T và G-C → H = 2×(số cặp A-T) + 3×(số cặp G-C).',
+        note: 'Bẫy: Nhầm chiều cao 1 chu kì xoắn (3,4 nm = 34 Å) với khoảng cách 2 nu (0,34 nm = 3,4 Å).'
+      }
+    ],
+    tips: [
+      'Luôn đổi về cùng đơn vị (thường là Å) trước khi áp dụng công thức L và N.',
+      'Tính A, G theo số lượng hoặc % trước rồi mới thế vào H = 2A + 3G.'
+    ]
+  });
+
+  addBook('Bài 1 · DNA và cơ chế tái bản DNA (Phần 2)', {
+    title: 'Mẹo nhận diện & phương án giải nhanh · Cơ chế tái bản DNA',
+    overview: 'Tóm tắt chiều tổng hợp 5\'→3\', vai trò enzyme, nguyên tắc bán bảo tồn và công thức nhân đôi k lần.',
+    vocab: [],
+    grammar: [
+      {
+        name: '1. Chiều tổng hợp, enzyme & nguyên tắc nhân đôi',
+        rule: 'Diễn ra ở pha S (kì trung gian). DNA polymerase chỉ tổng hợp mạch mới theo chiều 5\'→3\'. Mạch khuôn 3\'→5\' tổng hợp liên tục; mạch khuôn 5\'→3\' tổng hợp gián đoạn (đoạn Okazaki). Nguyên tắc bổ sung + bán bảo tồn (mỗi DNA con có 1 mạch cũ, 1 mạch mới).',
+        example:
+          'Phương án làm nhanh:\n' +
+          '• RNA polymerase tổng hợp đoạn mồi (tạo đầu 3\'-OH tự do).\n' +
+          '• DNA polymerase kéo dài mạch mới (5\'→3\').\n' +
+          '• Ligase nối các đoạn Okazaki thành mạch hoàn chỉnh.',
+        note: 'Bẫy: Mạch mới luôn kéo dài theo chiều 5\'→3\', không bao giờ theo chiều 3\'→5\'.'
+      },
+      {
+        name: '2. Công thức nhân đôi DNA liên tiếp k lần',
+        rule: 'Từ 1 DNA mẹ nhân đôi k lần: số DNA con = 2^k; số nu môi trường cung cấp = N × (2^k - 1); số mạch đơn mới = 2^(k+1) - 2.',
+        example:
+          'Phương án làm nhanh:\n' +
+          '• Mỗi loại nu môi trường cung cấp: A_mt = T_mt = A × (2^k - 1); G_mt = C_mt = G × (2^k - 1).\n' +
+          '• Biết số nu trên 1 mạch (A1, T1, G1, C1) → A = T = A1 + T1; G = C = G1 + C1.',
+        note: 'Bẫy: Câu hỏi có DNA con bị hỏng/mất ở lần nhân đôi trước thì chỉ lấy số DNA còn sống nhân 2 ở lần sau.'
+      }
+    ],
+    tips: [
+      'Gặp câu hỏi chạc chữ Y: xác định chiều 5\'→3\' của mạch mới trước rồi suy ra mạch liên tục hay Okazaki.',
+      'Nhân đôi 1 lần thì (2^1 - 1) = 1 nên lượng nu môi trường cung cấp bằng đúng số nu của DNA ban đầu.'
+    ]
+  });
+
+     addBook('Bài 2 · Gene, hệ gene và quá trình truyền đạt thông tin di truyền', {
+    title: 'Mẹo nhận diện & phương án giải nhanh · Gene, Phiên mã & Dịch mã',
+    overview: 'Tổng hợp cấu trúc gene phân mảnh/không phân mảnh, chiều phiên mã – dịch mã, quy tắc đọc bộ ba và công thức tính nhanh.',
+    vocab: [],
+    grammar: [
+      {
+        name: '1. Cấu trúc gene & Phiên mã',
+        rule: 'Gene gồm vùng điều hòa (đầu 3\' mạch gốc, khởi động phiên mã), vùng mã hóa và vùng kết thúc. Nhân thực có gene phân mảnh (exon mã hóa xen kẽ intron không mã hóa); cắt intron, nối exon tạo mRNA trưởng thành. RNA polymerase trượt trên mạch gốc 3\'→5\' tổng hợp RNA theo chiều 5\'→3\' (NTBS: A-U, T-A, G-C, C-G).',
+        example:
+          'Phương án làm nhanh:\n' +
+          '• Có exon xen kẽ intron → gene phân mảnh (sinh vật nhân thực), không có ở vi khuẩn E. coli.\n' +
+          '• Có phiên mã ngược (RNA → DNA) → virus có hệ gen RNA.\n' +
+          '• Viết trình tự mRNA từ mạch gốc: đổi chiều 3\'↔5\' và đổi A→U, T→A, G→C, C→G.',
+        note: 'Bẫy: Nhân sơ dịch mã trực tiếp mRNA sau phiên mã; nhân thực phải hoàn thiện mRNA trong nhân trước khi ra tế bào chất.'
+      },
+      {
+        name: '2. Mã di truyền, Dịch mã & Công thức nhanh',
+        rule: 'Mã di truyền đọc theo chiều 5\'→3\', bộ ba (3 nu liên tiếp), có tính phổ biến, đặc hiệu và thoái hóa (nhiều bộ ba mã hóa 1 aa). Dịch mã gồm mở đầu (AUG → fMet ở nhân sơ, Met ở nhân thực), kéo dài (tRNA mang anticodon khớp codon 5\'→3\', gắn aa tạo liên kết peptide), kết thúc (gặp UAA, UAG, UGA).',
+        example:
+          'Phương án làm nhanh:\n' +
+          '• Tính chiều dài gene mã hóa protein hoàn chỉnh có k aa: số bộ ba mã hóa = k + 2 (gồm k aa + 1 aa mở đầu + 1 bộ ba kết thúc) → L = (k + 2) × 3 × 3,4 (Å).\n' +
+          '• 1 ribosome trượt qua 1 lần tạo 1 chuỗi polypeptide; nhiều ribosome cùng trượt (polysome) tăng năng suất protein cùng loại.',
+        note: 'Bẫy: Protein hoàn chỉnh thường đã cắt bỏ amino acid mở đầu; đọc kỹ đề hỏi "protein hoàn chỉnh" hay "số bộ ba".'
+      }
+    ],
+    tips: [
+      'Luôn xác định đầu 5\' và 3\' trước khi suy mạch gốc, mRNA hoặc dịch bộ ba.',
+      'Phân biệt nhanh: codon nằm trên mRNA (5\'→3\'), anticodon nằm trên tRNA, mã bộ ba gốc trên DNA.'
+    ]
+  });
+
   addBook('Bài 12.1 · Đột biến cấu trúc NST', {
     title: 'Mẹo nhận diện & phương án giải nhanh · Đột biến cấu trúc NST',
     overview: 'Tóm tắt 4 dạng đột biến cấu trúc NST, mẹo nhìn trình tự/hình vẽ và cách tránh bẫy câu hỏi lý thuyết.',
