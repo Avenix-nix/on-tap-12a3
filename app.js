@@ -105,10 +105,12 @@
     ? q.o[q.a]
     : q.t == "t"
       ? q.st.map((x, k) => "abcd"[k] + ") " + (x[1] ? "Đúng" : "Sai")).join("; ")
-      : Array.isArray(q.a) ? q.a[0] : q.a;
+      : q.t == "e"
+        ? (q.guide || []).join(" | ")
+        : Array.isArray(q.a) ? q.a[0] : q.a;
 
   function scoreMsg(ok, total) {
-    const diem = Math.round((ok / total) * 100) / 10;
+    const diem = Math.round((ok / total) * 1000) / 100;
     let msg = "", tier = "t1";
     if (diem < 5) { tier = "t1"; msg = "Ồ CHÀO CON GÀ " + diem + " HAHA"; }
     else if (diem < 8) { tier = "t2"; msg = "À CON GÀ NÀY MAY MẮN ĐẤY ĐƯỢC TẬN " + diem + " CƠ À"; }
@@ -149,6 +151,11 @@
       vocab: "I. Định nghĩa & Tính chất",
       grammar: "II. Công thức & Phương pháp giải",
       tips: "III. Lưu ý & Mẹo trắc nghiệm"
+    },
+    "Văn 12": {
+      vocab: "I. Khái niệm & Dạng câu hỏi",
+      grammar: "II. Phương pháp & Dàn ý",
+      tips: "III. Lưu ý & Câu văn gợi ý"
     }
   };
 
@@ -221,7 +228,6 @@
   function renderSgkView() {
     const kw = el.sgkSearch?.value || "";
 
-    // Nếu đang mở 1 bài SGK cụ thể
     if (activeSgkUnit) {
       const book = findBook(curSub, activeSgkUnit);
       if (el.sgkTitle) el.sgkTitle.textContent = book ? `📖 ${book.title || activeSgkUnit}` : "Nội dung SGK";
@@ -244,14 +250,12 @@
       return;
     }
 
-    // Nếu mở tủ sách tổng hợp của môn hiện tại
     if (el.sgkTitle) el.sgkTitle.textContent = `📖 Tóm tắt SGK (${curSub || "Tất cả"})`;
     const subBooks = SGK.filter(b => !curSub || b.sub === curSub);
     const q = kw.trim().toLowerCase();
     const matched = subBooks.filter(b => {
       if (!q) return true;
-      const blob = JSON.stringify(b).toLowerCase();
-      return blob.includes(q);
+      return JSON.stringify(b).toLowerCase().includes(q);
     });
 
     if (!matched.length) {
@@ -427,7 +431,7 @@
     });
   }
 
-  // --- 6. MÀN HÌNH LÀM BÀI (QUIZ ENGINE: m / t / n / s + XÁO TRỘN + CHẤM ĐIỂM) ---
+  // --- 6. MÀN HÌNH LÀM BÀI (QUIZ ENGINE: m / t / n / s / e + XÁO TRỘN + CHẤM ĐIỂM) ---
   function startQuiz(ids, baseIds = null, applyLimit = false) {
     let chosen = sh(ids);
     if (applyLimit && el.selCount) {
@@ -464,13 +468,16 @@
       ? S.a !== null
       : q.t == "t"
         ? Object.keys(S.a).length === q.st.length
-        : String(S.a || "").trim() !== "";
+        : q.t == "e"
+          ? true
+          : String(S.a || "").trim() !== "";
     el.btnCheck.disabled = !ok;
   }
 
   function renderQuizQuestion(keepState = false) {
     const q = Q[S.ids[S.i]];
     const p = S.p[S.i];
+    const prevRec = S.r.find(x => x.id === S.ids[S.i]);
 
     if (!keepState) {
       S.a = q.t == "m" ? null : q.t == "t" ? {} : "";
@@ -489,6 +496,14 @@
 
     if (el.questionBox) {
       el.questionBox.innerHTML = "";
+      if (q.passage) {
+        const pBox = document.createElement("div");
+        pBox.className = "passage-box";
+        pBox.style.cssText = "white-space:pre-line;padding:10px;margin-bottom:10px;border-left:3px solid #666;opacity:.92";
+        pBox.textContent = q.passage;
+        el.questionBox.appendChild(pBox);
+      }
+
       const textDiv = document.createElement("div");
       textDiv.textContent = q.q;
       el.questionBox.appendChild(textDiv);
@@ -508,16 +523,16 @@
       el.feedbackBox.innerHTML = "";
     }
 
+    const waitingEssayGrade = q.t == "e" && S.c && !prevRec;
     if (el.btnCheck) el.btnCheck.classList.toggle("hidden", !!S.c);
     if (el.btnNext) {
-      el.btnNext.classList.toggle("hidden", !S.c);
+      el.btnNext.classList.toggle("hidden", !S.c || waitingEssayGrade);
       el.btnNext.textContent = S.i + 1 < S.ids.length ? "Câu tiếp" : "Xem kết quả";
     }
 
     if (!el.answerBox) return;
     el.answerBox.innerHTML = "";
 
-    // Dạng m: Trắc nghiệm 4 đáp án
     if (q.t == "m") {
       el.answerBox.innerHTML = p.map((k, j) =>
         `<button type="button" class="opt-btn${S.a === k ? " sel" : ""}" data-k="${k}">${"ABCD"[j]}. ${esc(q.o[k])}</button>`
@@ -531,9 +546,7 @@
           updateCheckReady(q);
         };
       });
-    }
-    // Dạng t: Đúng / Sai từng nhận định
-    else if (q.t == "t") {
+    } else if (q.t == "t") {
       el.answerBox.innerHTML = p.map((k, j) =>
         `<div class="st-card">` +
           `<div>${"abcd"[j]}) ${esc(q.st[k][0])}</div>` +
@@ -553,9 +566,20 @@
           updateCheckReady(q);
         };
       });
-    }
-    // Dạng n / s: Tự gõ (nếu n có đáp án không phải số thì tự dùng ô text)
-    else {
+    } else if (q.t == "e") {
+      el.answerBox.innerHTML =
+        `<textarea id="essayInput" class="text-input" rows="4" placeholder="Ghi nhanh ý chính / dàn ý / dẫn chứng...">${esc(S.a || "")}</textarea>` +
+        `<div id="essayGradeRow" class="tf-row${S.c ? "" : " hidden"}" style="margin-top:8px">` +
+          `<button type="button" class="tf-btn${prevRec?.ok ? " ok" : ""}" data-ok="1"${prevRec ? " disabled" : ""}>Đạt</button>` +
+          `<button type="button" class="tf-btn${prevRec && !prevRec.ok ? " no" : ""}" data-ok="0"${prevRec ? " disabled" : ""}>Chưa đạt</button>` +
+        `</div>`;
+      const ta = document.getElementById("essayInput");
+      if (ta) {
+        ta.disabled = !!S.c;
+        ta.oninput = ev => { S.a = ev.target.value; };
+      }
+      if (S.c) bindEssayGradeButtons(q);
+    } else {
       const useText = q.t == "s" || (q.t == "n" && !isNumericAns(q.a));
       const input = document.createElement("input");
       input.id = "num";
@@ -576,13 +600,51 @@
     updateCheckReady(q);
   }
 
+  function bindEssayGradeButtons(q) {
+    const id = S.ids[S.i];
+    const row = document.getElementById("essayGradeRow");
+    if (!row) return;
+    row.querySelectorAll("button").forEach(btn => {
+      btn.onclick = () => {
+        const ok = btn.dataset.ok === "1";
+        S.r.push({ id, ok });
+        if (ok) W.delete(id);
+        else W.add(id);
+        saveWrong();
+        row.querySelectorAll("button").forEach(b => { b.disabled = true; });
+        btn.classList.add(ok ? "ok" : "no");
+        if (el.btnNext) {
+          el.btnNext.classList.remove("hidden");
+          el.btnNext.textContent = S.i + 1 < S.ids.length ? "Câu tiếp" : "Xem kết quả";
+        }
+      };
+    });
+  }
+
   function handleCheck() {
     if (S.c) return;
     const q = Q[S.ids[S.i]];
     const id = S.ids[S.i];
     S.c = true;
-    let ok = false;
 
+    if (q.t == "e") {
+      const ta = document.getElementById("essayInput");
+      if (ta) ta.disabled = true;
+      const guideHtml = (q.guide || []).map(x => `<li>${esc(x)}</li>`).join("");
+      if (el.feedbackBox) {
+        el.feedbackBox.className = "feedback-box";
+        el.feedbackBox.innerHTML =
+          `<b>Gợi ý đối chiếu:</b><ul>${guideHtml}</ul>` +
+          (q.e ? `<div class="mut">${esc(q.e)}</div>` : "");
+      }
+      if (el.btnCheck) el.btnCheck.classList.add("hidden");
+      const row = document.getElementById("essayGradeRow");
+      if (row) row.classList.remove("hidden");
+      bindEssayGradeButtons(q);
+      return;
+    }
+
+    let ok = false;
     const norm = v => String(v).trim().toLowerCase().replace(/\s+/g, " ");
 
     if (q.t == "m") {
@@ -644,17 +706,17 @@
     }
   }
 
-  // --- 7. MÀN HÌNH KẾT QUẢ: ĐIỂM THANG 10 + ROAST + RUNG/NHẤP NHÁY + XEM CÂU SAI ---
+  // --- 7. MÀN HÌNH KẾT QUẢ: ĐIỂM THANG 10 + ROAST + XEM CÂU SAI ---
   function showResult() {
     showView(el.viewResult);
     const okCount = S.r.filter(x => x.ok).length;
-    const total = S.r.length;
+    const total = S.r.length || 1;
     const badIds = S.r.filter(x => !x.ok).map(x => x.id);
     const { diem, msg, tier } = scoreMsg(okCount, total);
 
     if (el.scoreHero) el.scoreHero.className = `score-hero ${tier}`;
     if (el.scoreText) el.scoreText.textContent = `${diem} / 10 điểm`;
-    if (el.scoreSub) el.scoreSub.textContent = `Đúng ${okCount}/${total} câu (${Math.round((okCount * 100) / total)}%)`;
+    if (el.scoreSub) el.scoreSub.textContent = `Đúng ${okCount}/${S.r.length} câu (${Math.round((okCount * 100) / total)}%)`;
     if (el.roastText) el.roastText.textContent = msg;
 
     if (el.reviewList) {

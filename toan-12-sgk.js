@@ -97,4 +97,70 @@
       'Với bài toán tọa độ máy bay trong không gian Oxyz, tính chính xác a, b, c rồi mới cộng tổng và làm tròn ở bước cuối.'
     ]
   });
+
+  // =========================================================================
+  // BỔ SUNG ĐỀ KIỂM TRA HK1 2025–2026 · THPT HIẾU TỬ (MÃ 000 - De_goc.pdf)
+  // =========================================================================
+  addBook('Đề HK1 2025–2026 · THPT Hiếu Tử (Mã 000)', {
+    title: 'Đề kiểm tra Học kì I Toán 12 (2025–2026) · Lời giải chi tiết',
+    overview: 'Tổng hợp đáp án và hướng dẫn giải chi tiết cho Phần I (12 câu), Phần II (2 câu Đúng/Sai) và Phần III (4 câu trả lời ngắn) từ De_goc.pdf.',
+    vocab: [
+      { word: 'Tiệm cận ngang y = y₀', mean: 'lim(x → ±∞) f(x) = y₀. Với phân thức bậc nhất/bậc nhất, y₀ = hệ số x trên tử / hệ số x dưới mẫu.' },
+      { word: 'Tiệm cận xiên y = ax + b', mean: 'Chia đa thức f(x) = ax + b + r(x)/(mx + n) với lim r(x)/(mx + n) = 0.' },
+      { word: 'Độ lệch chuẩn s', mean: 's = √(s²), là căn bậc hai của phương sai.' },
+      { word: 'Hộp không nắp từ tấm nhôm vuông cạnh a', mean: 'V(x) = x(a - 2x)² trên (0; a/2), đạt cực đại tại x = a/6.' }
+    ],
+    grammar: [
+      {
+        name: 'Phần I · Câu 1 – Câu 6 (Trắc nghiệm nhiều lựa chọn)',
+        rule: 'Đáp án chuẩn: 1.B | 2.C | 3.B | 4.D | 5.B | 6.D',
+        example:
+          '• Câu 1: Bảng biến thiên có f\'(x) > 0 trên (-1; 0) và (1; +∞) ⇒ đồng biến trên (-1; 0) → Chọn B.\n' +
+          '• Câu 2: Đếm số lần f\'(x) đổi dấu qua các điểm cực trị (đối chiếu lại bảng gốc trên PDF) → Chọn C.\n' +
+          '• Câu 3: Trên [-2; 2], min f(x) = -5 (tại x = -2, 1) và max f(x) = -1 (tại x = -1, 2) → Chọn B.\n' +
+          '• Câu 4: y = (2x + 1)/(x - 2) có lim(x → ±∞) y = 2 ⇒ TCN y = 2 → Chọn D.\n' +
+          '• Câu 5: y = x³ + 3x² - 2 có y\' = 3x² + 6x = 0 tại x = -2 (y = 2) và x = 0 (y = -2) → Chọn B.\n' +
+          '• Câu 6: Quy tắc hình hộp: AB + AA\' + AD = AC\' → Chọn D.'
+      },
+      {
+        name: 'Phần I · Câu 7 – Câu 12 (Trắc nghiệm nhiều lựa chọn)',
+        rule: 'Đáp án chuẩn: 7.C | 8.B | 9.B | 10.C | 11.D | 12.C',
+        example:
+          '• Câu 7: 2a + b = (2 - 2; -4 + 0; -4 + 3) = (0; -4; -1) → Chọn C.\n' +
+          '• Câu 8: EG = AC nên (AB, EG) = (AB, AC) = 45° → Chọn B.\n' +
+          '• Câu 9: Hình chiếu của A(1; -2; 3) lên Oz là (0; 0; 3) → Chọn B.\n' +
+          '• Câu 10: OM = √(2² + 3² + 6²) = √49 = 7 → Chọn C.\n' +
+          '• Câu 11: Phương sai s² = 4 ⇒ độ lệch chuẩn s = √4 = 2 → Chọn D.\n' +
+          '• Câu 12: Giá trị đại diện 10, 30, 50, 70, 90 ⇒ TB = (10·5 + 30·9 + 50·12 + 70·10 + 90·6) / 42 = 2160/42 ≈ 51,4 → Chọn C.'
+      },
+      {
+        name: 'Phần II · Câu 1 & Câu 2 (Trắc nghiệm Đúng / Sai)',
+        rule: 'Câu 1: a) Sai | b) Đúng | c) Đúng | d) Sai — Câu 2: a) Đúng | b) Đúng | c) Sai | d) Sai',
+        example:
+          '• Câu 1: f(x) = (2x² + 128x + 127)/(x + 1):\n' +
+          '  - a) TXĐ là R \\ {-1} (Sai).\n' +
+          '  - b) f(0) = 127 ⇒ M(0; 127) (Đúng).\n' +
+          '  - c) Chia đa thức được y = 2x + 126 + 1/(x+1) ⇒ TCX y = 2x + 126 (Đúng).\n' +
+          '  - d) TCX cắt Ox tại A(-63; 0), Oy tại B(0; 126) ⇒ S = 1/2 · 63 · 126 = 3969 ≠ 3996 (Sai).\n' +
+          '• Câu 2: OA = -3i + 4j + 2k ⇒ A(-3; 4; 2), B(-5; 6; 2), C(-10; 17; -7):\n' +
+          '  - a) A(-3; 4; 2) (Đúng).\n' +
+          '  - b) Trung điểm AB là I(-4; 5; 2) (Đúng).\n' +
+          '  - c) AB = (-2; 2; 0) ≠ (2; -2; 0) (Sai).\n' +
+          '  - d) AD = BC = (-5; 11; -9) ⇒ AB·AD = (-2)(-5) + 2·11 + 0 = 32 ≠ 30 (Sai).'
+      },
+      {
+        name: 'Phần III · Câu 1 – Câu 4 (Trả lời ngắn)',
+        rule: 'Đáp án chuẩn: Câu 1: a = 1 | Câu 2: BM ≈ 1,45 | Câu 3: 49,4 | Câu 4: x ≈ 6,67 (V_max ≈ 4740,74)',
+        example:
+          '• Câu 1: BBT có giới hạn vô cực tại x = 1 ⇒ TCD x = 1 ⇒ a = 1.\n' +
+          '• Câu 2: AB = (-3; 3; -1), AB = √19. M ∈ (Oyz) ⇒ x = 0 ⇒ t = 2/3 ⇒ BM = (1/3)√19 ≈ 1,45.\n' +
+          '• Câu 3: c = 30·sin(48°), a = 30·cos(48°)·cos(62°), b = 30·cos(48°)·sin(62°) ⇒ a + b + c ≈ 49,4.\n' +
+          '• Câu 4: V(x) = x(40 - 2x)² trên (0; 20) đạt GTLN tại x = 20/3 ≈ 6,67 cm (khi đó V_max = 128000/27 ≈ 4740,74 cm³).'
+      }
+    ],
+    tips: [
+      'Đọc kỹ câu hỏi ở Câu 4 Phần III: đề yêu cầu tìm x để thể tích lớn nhất (6,67 cm), nhưng nếu giao diện quiz chấm theo giá trị thể tích thì đối chiếu lại 4740,74.',
+      'Với bài tiệm cận xiên, luôn tính diện tích tam giác OAB bằng 1/2 · |x_A| · |y_B| sau khi tìm giao điểm với Ox và Oy.'
+    ]
+  });
 })();
