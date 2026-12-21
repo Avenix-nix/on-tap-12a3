@@ -121,6 +121,7 @@
 
   // --- 4. TÍNH NĂNG SGK (TÙY BIẾN TÊN MỤC THEO MÔN, XEM CHI TIẾT, TÌM KIẾM) ---
   const SGK_DEFAULT_LABELS = {
+    core: "I. Kiến thức cốt lõi trọng tâm",
     vocab: "I. Khái niệm & Thuật ngữ trọng tâm",
     grammar: "II. Kiến thức & Quy tắc trọng tâm",
     tips: "III. Ghi nhớ nhanh"
@@ -138,6 +139,7 @@
       tips: "III. Mẹo giải nhanh"
     },
     "Sử 12": {
+      core: "I. Kiến thức cốt lõi trọng tâm",
       vocab: "I. Sự kiện & Nhân vật trọng tâm",
       grammar: "II. Câu hỏi & Đáp án",
       tips: "III. Mốc thời gian cần nhớ"
@@ -172,13 +174,36 @@
     const hit = text => !q || String(text).toLowerCase().includes(q);
     const lbl = getSgkLabels(book.sub || curSub, book.labels);
 
+    const coreList = [
+      ...(book.coreBlocks || []),
+      ...(book.core?.blocks || []),
+      ...(book.grammar || []).filter(g => g && g.isCore)
+    ].filter(c => hit(c.name) || hit(c.rule) || hit(c.summary) || hit(c.example) || hit(c.note));
+
     const vocabList = (book.vocab || []).filter(v => hit(v.word) || hit(v.mean) || hit(v.ex));
-    const gramList = (book.grammar || []).filter(g => hit(g.name) || hit(g.rule) || hit(g.example) || hit(g.note));
+    const gramList = (book.grammar || []).filter(
+      g => !(g && g.isCore) && (hit(g.name) || hit(g.rule) || hit(g.example) || hit(g.note))
+    );
     const tipList = (book.tips || []).filter(t => hit(t));
 
     let html = "";
     if (book.overview) {
       html += `<p class="mut">${esc(book.overview)}</p>`;
+    }
+
+    if (coreList.length) {
+      html +=
+        `<div class="sgk-box">` +
+          `<h3>${esc(lbl.core)} (${coreList.length})</h3>` +
+          coreList.map(c =>
+            `<div class="sgk-gram">` +
+              `<div class="sgk-gram-title">${esc(c.name || "Trọng tâm")}</div>` +
+              `<div>${esc(c.rule || c.summary || "")}</div>` +
+              (c.example ? `<div class="sgk-ex" style="margin-top:6px"><b>Ví dụ:</b>\n${esc(c.example)}</div>` : "") +
+              (c.note ? `<div class="sgk-note"><b>Lưu ý:</b> ${esc(c.note)}</div>` : "") +
+            `</div>`
+          ).join("") +
+        `</div>`;
     }
 
     if (vocabList.length) {
