@@ -496,3 +496,27 @@ details.u-grp > summary::-webkit-details-marker { display: none; }
   font-weight: 600;
   cursor: pointer;
 }
+
+/* [TAG: HOME] Thẻ môn học, tiến độ, điện thoại */
+.sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.sub-card { display: flex; flex-direction: column; text-align: left; padding: 12px; min-height: 64px; font: inherit; color: var(--fg); background: var(--card-2); border: 2px solid var(--bd); border-radius: 12px; cursor: pointer; }
+.sub-card span { font-size: 13px; color: var(--mut); }
+.sub-card.sel { border-color: var(--ac); }
+.home-extra { display: grid; gap: 8px; margin-bottom: 12px; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .topbar { flex-wrap: wrap; }
+  .btn, summary, .row { min-height: 44px; }
+  #viewSetup > .btn-row { position: sticky; bottom: env(safe-area-inset-bottom, 0px); padding: 8px 0; background: var(--card); }
+}
+
+/* [TAG: EXAM] Chế độ thi thử */
+.ex-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; background: var(--card); border-bottom: 1px solid var(--bd); }
+.ex-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; max-height: 132px; overflow-y: auto; }
+.ex-nav button { width: 38px; height: 38px; border: 1px solid var(--bd); border-radius: 8px; background: var(--card-2); color: var(--fg); }
+.ex-nav button.done { background: var(--ac); color: #fff; }
+.ex-nav button.ok { background: var(--okb); color: var(--fg); border-color: var(--okc); }
+.ex-nav button.no { background: var(--nob); color: var(--fg); border-color: var(--noc); }
+.ex-q { padding: 16px 0; border-bottom: 1px solid var(--bd); }
+.ex-text { white-space: pre-line; margin: 6px 0 10px; }
+.ex-q ~ .btn { margin-top: 14px; }

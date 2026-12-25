@@ -9,7 +9,7 @@
   const G4 = 'Chủ đề 4 · Giải quyết vấn đề với sự trợ giúp của máy tính ';
   
   let curG = G1;
-  const push = item => Q.push({ ...item, sub: SUBJ, g: curG });
+  const push = item => Q.push({ ...item, sub: SUBJ, g: curG, u: item.s });
 
   const m = (s, q, o, a, e, img = '') => push({ t: 'm', s, q, o, a, e, img });
   const t = (s, q, st, e, img = '') => push({ t: 't', s, q, st, e, img });

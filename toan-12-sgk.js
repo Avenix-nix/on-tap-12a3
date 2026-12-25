@@ -45,7 +45,7 @@
   // =========================================================================
   // BỔ SUNG ĐỀ KIỂM TRA VECTƠ & TỌA ĐỘ OXYZ (PHẦN I, II, III)
   // =========================================================================
-  addBook('Đề kiểm tra · Vectơ & Tọa độ Oxyz', {
+  addBook('Đề 1 · Vectơ & Hệ trục tọa độ Oxyz', {
     title: 'Đề kiểm tra Vectơ & Hệ tọa độ Oxyz (Đầy đủ 3 phần)',
     overview: 'Tổng hợp đề bài, đáp án chuẩn và lời giải chi tiết cho Phần I (12 câu trắc nghiệm), Phần II (2 câu đúng/sai) và Phần III (2 câu trả lời ngắn).',
     vocab: [
@@ -101,7 +101,7 @@
   // =========================================================================
   // BỔ SUNG ĐỀ KIỂM TRA HK1 2025–2026 · THPT HIẾU TỬ (MÃ 000 - De_goc.pdf)
   // =========================================================================
-  addBook('Đề HK1 2025–2026 · THPT Hiếu Tử (Mã 000)', {
+  addBook('Đề 2 · HK1 2025–2026 · THPT Hiếu Tử (Mã 000)', {
     title: 'Đề kiểm tra Học kì I Toán 12 (2025–2026) · Lời giải chi tiết',
     overview: 'Tổng hợp đáp án và hướng dẫn giải chi tiết cho Phần I (12 câu), Phần II (2 câu Đúng/Sai) và Phần III (4 câu trả lời ngắn) từ De_goc.pdf.',
     vocab: [
@@ -161,6 +161,161 @@
     tips: [
       'Đọc kỹ câu hỏi ở Câu 4 Phần III: đề yêu cầu tìm x để thể tích lớn nhất (6,67 cm), nhưng nếu giao diện quiz chấm theo giá trị thể tích thì đối chiếu lại 4740,74.',
       'Với bài tiệm cận xiên, luôn tính diện tích tam giác OAB bằng 1/2 · |x_A| · |y_B| sau khi tìm giao điểm với Ox và Oy.'
+    ]
+  });
+
+  // =========================================================================
+  // ĐỀ 3: ÔN TẬP HK1 · MỨC DỄ + CÁCH BẤM MÁY CASIO 570VN & 580VN X
+  // =========================================================================
+  addBook('Đề 3 · Ôn tập HK1 (Mức Dễ)', {
+    title: 'Đề 3 (Mức Dễ) · Cách làm & Mẹo bấm máy Casio 570VN / 580VN X',
+    overview: 'Tổng hợp lời giải nhanh và hướng dẫn bấm máy tính cầm tay Casio fx-570VN PLUS & fx-580VN X cho các dạng bài cơ bản trong Đề 3.',
+    vocab: [
+      { word: 'Tìm GTLN/GTNN trên [a; b]', mean: '570VN: MODE 7 (Table) | 580VN X: MENU 8 (Table). Nhập f(x), Start = a, End = b, Step = (b-a)/19 (570) hoặc (b-a)/29 (580).' },
+      { word: 'Tìm giới hạn vô cực (TCN)', mean: 'Nhập hàm f(x) → CALC x = 10^6 (ra số nào thì TCN là số đó) và x = -10^6.' },
+      { word: 'Tính đạo hàm tại 1 điểm', mean: 'Dùng phím d/dx (SHIFT + phím tích phân ∫) để kiểm tra dấu y\' > 0 (đồng biến) hay y\' < 0 (nghịch biến).' },
+      { word: 'Tính tích vô hướng & độ dài vectơ', mean: '570VN: MODE 8 (VECTOR) → SHIFT 5 | 580VN X: MENU 5 (VECTOR) → OPTN.' }
+    ],
+    grammar: [
+      {
+        name: '1. Dạng Hàm số (Đơn điệu, Cực trị, Min/Max, Tiệm cận)',
+        rule: 'Áp dụng cho Câu 1–6, 16–17 (TN), Câu 1–2 (Đ/S), Câu 1 & 3 (TLN).',
+        example:
+          '• Tìm cực trị hàm bậc 3 (VD: y = x³ - 3x² + 2):\n' +
+          '  - Casio 570VN: MODE 5 → 4 → nhập hệ số (1, -3, 0, 2) → ấn = đến khi hiện x-value (CĐ/CT).\n' +
+          '  - Casio 580VN X: MENU 9 → 2 → 3 → nhập (1, -3, 0, 2) → tự động báo Local Max (CĐ) và Local Min (CT).\n' +
+          '• Kiểm tra đơn điệu (VD: y = x³ + x):\n' +
+          '  - Nhấn SHIFT + ∫ (d/dx) nhập x³ + x tại x = 10 hoặc x = -10 → kết quả dương ⇒ đồng biến.\n' +
+          '• Tìm TCN (VD: y = (3x - 1)/(x + 2)):\n' +
+          '  - Nhập (3X - 1)/(X + 2) → CALC 10^6 = 3 ⇒ y = 3.\n' +
+          '• Tìm giao điểm trục tung Oy (Câu 3 TLN):\n' +
+          '  - Nhập hàm → CALC 0 = -3.'
+      },
+      {
+        name: '2. Dạng Tọa độ Oxyz & Vectơ',
+        rule: 'Áp dụng cho Câu 7–13, 18 (TN), Câu 3 (Đ/S), Câu 2 (TLN).',
+        example:
+          '• Nhập vectơ a = (1; 0; -2), b = (3; 4; 1):\n' +
+          '  - 570VN: MODE 8 → 1 → 1 (3 chiều) nhập a; SHIFT 5 → 1 → 2 nhập b.\n' +
+          '  - 580VN X: MENU 5 → 1 → 3 nhập a; OPTN → 1 → 2 → 3 nhập b.\n' +
+          '• Tính tích vô hướng a · b:\n' +
+          '  - 570VN: SHIFT 5 → 3 (VctA) → SHIFT 5 → 7 (Dot) → SHIFT 5 → 4 (VctB) = 1.\n' +
+          '  - 580VN X: OPTN → 3 (VctA) → OPTN → xuống → 2 (Dot Product) → OPTN → 4 (VctB) = 1.\n' +
+          '• Tính độ dài |a| (hoặc OM với M(3; -4; 12)):\n' +
+          '  - Bấm Abs(VctA): SHIFT + hyp (Abs) → gọi VctA = 13.'
+      },
+      {
+        name: '3. Dạng Thống kê (Khoảng biến thiên, Phương sai, Độ lệch chuẩn)',
+        rule: 'Áp dụng cho Câu 14–15 (TN), Câu 4 (Đ/S).',
+        example:
+          '• Khoảng biến thiên: R = max - min (lấy đầu mút phải lớn nhất trừ đầu mút trái nhỏ nhất).\n' +
+          '• Độ lệch chuẩn: s = √(phương sai). Bấm √16 = 4 (nhớ s không bao giờ âm).'
+      }
+    ],
+    tips: [
+      'Với máy Casio 580VN X, tính năng giải phương trình bậc 3 tự động xuất ra tọa độ điểm Cực đại / Cực tiểu giúp làm câu hỏi cực trị chỉ mất 5 giây.',
+      'Khi bấm tìm Min/Max bằng Table, nếu bị báo "Memory Error" trên 570VN hãy tắt chế độ g(x) bằng cách bỏ trống hàm g(x) hoặc giảm số bước (Step).'
+    ]
+  });
+
+  // =========================================================================
+  // ĐỀ 4: ÔN TẬP HK1 · MỨC KHÓ + CÁCH BẤM MÁY CASIO 570VN & 580VN X
+  // =========================================================================
+  addBook('Đề 4 · Ôn tập HK1 (Mức Khó)', {
+    title: 'Đề 4 (Mức Khó) · Cách làm & Mẹo bấm máy Casio 570VN / 580VN X',
+    overview: 'Tổng hợp lời giải bản chất và mẹo bấm máy tính để xử lý nhanh câu hỏi tham số m, tiệm cận xiên, bài toán thực tế tối ưu và Oxyz.',
+    vocab: [
+      { word: 'Tiệm cận xiên y = ax + b', mean: 'a = lim(x→∞) f(x)/x (CALC 10^6); b = lim(x→∞) [f(x) - ax] (CALC 10^6).' },
+      { word: 'Bất phương trình bậc 2 (tìm m)', mean: '570VN: MODE xuống → 1 (INEQ) | 580VN X: MENU A (Inequality) → chọn bậc 2.' },
+      { word: 'Góc giữa 2 vectơ', mean: '570VN: SHIFT 5 → tính cos = (a·b)/(|a||b|) rồi SHIFT cos | 580VN X: OPTN → xuống → 3 (Angle) → VctA, VctB.' }
+    ],
+    grammar: [
+      {
+        name: '1. Dạng Tham số m & Tiệm cận xiên',
+        rule: 'Áp dụng cho Câu 1–5, 11, 13, 16 (TN), Câu 1 & 3 (Đ/S), Câu 3 (TLN).',
+        example:
+          '• Tìm m để bậc 3 đồng biến trên R (Câu 1):\n' +
+          '  - Lập Δ\' = m² - m - 2 ≤ 0 → bấm bất phương trình:\n' +
+          '    + 570VN: MODE xuống → 1 → 1 → 4 (≤ 0) → nhập (1, -1, -2) ⇒ -1 ≤ m ≤ 2.\n' +
+          '    + 580VN X: MENU A → 2 → 4 (≤ 0) → nhập (1, -1, -2) ⇒ -1 ≤ m ≤ 2 (4 giá trị nguyên).\n' +
+          '• Tìm Tiệm cận xiên y = ax + b nhanh (Câu 2: y = (x²+3x+3)/(x+1)):\n' +
+          '  - Bước 1: Nhập f(x)/X → CALC 10^6 ≈ 1 ⇒ a = 1.\n' +
+          '  - Bước 2: Nhập f(x) - 1·X → CALC 10^6 ≈ 2 ⇒ b = 2. Vậy TCX: y = x + 2.'
+      },
+      {
+        name: '2. Dạng Tối ưu thực tế & Vận tốc lớn nhất',
+        rule: 'Áp dụng cho Câu 14 (TN), Câu 4 (Đ/S), Câu 1 (TLN).',
+        example:
+          '• Vận tốc lớn nhất từ s(t) = -t³ + 6t² + 9t (Câu 14):\n' +
+          '  - Nhập hàm đạo hàm v(t) = -3X² + 12X + 9 vào phương trình bậc 2:\n' +
+          '    + 580VN X: MENU 9 → 2 → 2 nhập (-3, 12, 9) → máy tự báo Local Max tại X = 2.\n' +
+          '    + 570VN: Nhớ công thức đỉnh parabol t = -b/(2a) = -12/(-6) = 2.\n' +
+          '• Hộp không nắp cạnh 60cm (Câu 1 TLN):\n' +
+          '  - Mẹo nhớ nhanh: x = cạnh / 6 = 60 / 6 = 10 cm.\n' +
+          '  - Kiểm tra lại bằng Table: nhập X(60 - 2X)² với Start = 0, End = 30, Step = 1 ⇒ max tại X = 10.'
+      },
+      {
+        name: '3. Dạng Góc & Tọa độ nâng cao Oxyz',
+        rule: 'Áp dụng cho Câu 6–10, 12, 15, 17 (TN), Câu 2 (Đ/S), Câu 2 (TLN).',
+        example:
+          '• Tìm góc giữa hai vectơ a = (1; 1; 0), b = (0; 1; 1):\n' +
+          '  - 580VN X (cực nhanh): MENU 5 nhập VctA, VctB → OPTN → xuống → 3 (Angle) → VctA , VctB ) = 60°.\n' +
+          '  - 570VN: SHIFT cos ( (VctA Dot VctB) / (Abs(VctA) · Abs(VctB)) ) = 60°.\n' +
+          '• Tìm D để ABCD là hình bình hành (Câu 2 TLN):\n' +
+          '  - Công thức nhanh: D = A + C - B (tính thẳng trên máy: hoành = 1+0-2 = -1).'
+      }
+    ],
+    tips: [
+      'Khi tính góc trên Casio 570/580, luôn kiểm tra góc trên màn hình có chữ D (Degree) chưa trước khi bấm để tránh ra Radian.',
+      'Với bài toán khoảng cách giữa 2 điểm cực trị hàm phân thức bậc 2/bậc 1, lấy tọa độ 2 điểm cực trị rồi tính độ dài bằng công thức √((x₂-x₁)² + (y₂-y₁)²).'
+    ]
+  });
+
+  // =========================================================================
+  // ĐỀ 5: ĐỀ TỔNG HỢP HK1 + CÁCH BẤM MÁY CASIO 570VN & 580VN X
+  // =========================================================================
+  addBook('Đề 5 · Tổng hợp cuối HK1 (Dễ + Khó)', {
+    title: 'Đề 5 (Tổng hợp) · Cách làm & Mẹo bấm máy Casio 570VN / 580VN X',
+    overview: 'Tổng hợp phương pháp giải nhanh và thao tác máy tính Casio fx-570VN PLUS / fx-580VN X để tối ưu tốc độ làm đề thi cuối HK1.',
+    vocab: [
+      { word: 'Số điểm cực trị bậc 4 trùng phương', mean: 'y = ax⁴ + bx² + c có 3 cực trị khi ab < 0; có 1 cực trị khi ab ≥ 0.' },
+      { word: 'Max a sin x + b cos x', mean: 'Luôn bằng √(a² + b²), min bằng -√(a² + b²).' },
+      { word: 'Tâm & Trọng tâm', mean: 'Trọng tâm G = (A+B+C)/3 ⇒ tìm C = 3G - A - B.' }
+    ],
+    grammar: [
+      {
+        name: '1. Xử lý nhanh Hàm số & Tiệm cận (Phần I & II)',
+        rule: 'Áp dụng cho Câu 1–2, 5, 7, 10, 12–13, 16, 18 (TN), Câu 1 & 3 (Đ/S).',
+        example:
+          '• Min y = x + 9/x trên (0; +∞) (Câu 13):\n' +
+          '  - Bấm Table (570: MODE 7 | 580: MENU 8) nhập X + 9/X, Start = 0.5, End = 10, Step = 0.5 ⇒ thấy nhỏ nhất tại X = 3, f(X) = 6.\n' +
+          '• Tìm a + c từ TCĐ và TCN (Câu 16):\n' +
+          '  - TCĐ x = -c = 1 ⇒ c = -1; TCN y = a = 2 ⇒ a + c = 1.\n' +
+          '• Tìm m để bậc 3 có 2 cực trị (Câu 18):\n' +
+          '  - y\' = 3x² - 6mx + 3 = 0 có 2 nghiệm phân biệt ⇔ Δ\' = 9m² - 9 > 0 ⇔ |m| > 1.'
+      },
+      {
+        name: '2. Xử lý nhanh Vectơ, Oxyz & Thống kê',
+        rule: 'Áp dụng cho Câu 3–4, 6, 8–9, 11, 14–15, 17 (TN), Câu 2 & 4 (Đ/S).',
+        example:
+          '• Tìm M ∈ Ox cách đều A(1; 0; 1) và B(0; 1; 1) (Câu 14):\n' +
+          '  - Giải phương trình MA² - MB² = 0 bằng SHIFT CALC (SOLVE) trên cả 570VN & 580VN X:\n' +
+          '    Nhập (X-1)² + 1 - (X² + 1 + 1) → SHIFT CALC → = ⇒ X = 0.\n' +
+          '• Thống kê (Câu 8, 15 TN & Câu 4 Đ/S):\n' +
+          '  - Cộng/trừ cùng 1 hằng số cho toàn bộ dữ liệu KHÔNG làm đổi phương sai và độ lệch chuẩn.'
+      },
+      {
+        name: '3. Lời giải & Bấm máy Phần III (Trả lời ngắn)',
+        rule: 'Đáp án chuẩn: Câu 1 = 39 | Câu 2 = 4,4 | Câu 3 = 0',
+        example:
+          '• Câu 1: v(t) = -3t² + 18t + 12. Nhập vào MENU 9 → 2 → 2 (580VN X) ra Max = 39 tại t = 3 (570VN: tính v(3) với t = -18/(-6) = 3).\n' +
+          '• Câu 2: I = ((1+5)/2; (2+4)/2; (3-1)/2) = (3; 3; 1). Bấm √(3² + 3² + 1²) = √19 ≈ 4,358 → làm tròn 4,4.\n' +
+          '• Câu 3: Δ\' = m² - 4 ≤ 0 ⇒ bấm bất phương trình bậc 2 ra -2 ≤ m ≤ 2 ⇒ m ∈ {-2, -1, 0, 1, 2} ⇒ tổng = 0.'
+      }
+    ],
+    tips: [
+      'Luôn ưu tiên giải bằng máy tính đối với câu hỏi tìm giá trị cụ thể (Min/Max, vận tốc, góc, độ dài, phương trình) và chỉ giải tay với câu hỏi tham số hoặc lý thuyết.',
+      'Trong phòng thi, nếu dùng máy 580VN X hãy bật chế độ Table 1 hàm f(x) (MENU → SETUP → xuống → Table → f(x)) để mở rộng bảng lên tới 45 dòng.'
     ]
   });
 })();
